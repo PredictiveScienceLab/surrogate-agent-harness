@@ -1,0 +1,4 @@
+# Runs on the study's pinned environment (numpy 2.5.5, scipy 1.18.1), which is already installed. Checked 2026-11-22:
+# the first three golden samples regenerate bit for bit.
+numpy
+scipy

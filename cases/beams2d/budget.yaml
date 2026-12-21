@@ -1,0 +1,7 @@
+budget:
+  simulation:
+    cost_per_call_seconds: 0.02
+  compute:
+    where: cluster
+  session:
+    max_seconds: 7200

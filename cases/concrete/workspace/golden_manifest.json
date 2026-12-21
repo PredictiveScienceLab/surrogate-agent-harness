@@ -1,0 +1,29 @@
+{
+  "case": "concrete",
+  "generator": "workspace/gen_golden_testset.py",
+  "source": "source/concrete_data.csv (UCI Concrete Compressive Strength, 1030 rows)",
+  "params": {
+    "seed": 42,
+    "split": "group split on the 8 input columns",
+    "targets": {
+      "train": 721,
+      "val": 154,
+      "test": 155
+    }
+  },
+  "shapes": {
+    "X": [
+      155,
+      8
+    ],
+    "Y": [
+      155
+    ]
+  },
+  "dtype": "float64",
+  "sha256": {
+    "X_test": "1ab3f4844ae304288f90263ce3dbb798e7706e47bfedd5e7f5d400d08c8ebd92",
+    "Y_test": "2fc770bc2ce2dda8c7f758af051de4e83f9fa498b9a7200c986bb207f536f63d"
+  },
+  "sha256_basis": "hashlib.sha256 of np.ascontiguousarray(float64 array).tobytes()"
+}

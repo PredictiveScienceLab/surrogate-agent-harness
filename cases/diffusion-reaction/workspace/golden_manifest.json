@@ -1,0 +1,44 @@
+{
+  "case": "diffusion-reaction",
+  "generator": "workspace/simulator.py::simulate",
+  "params": {
+    "Du": 0.001,
+    "Dv": 0.005,
+    "k": 0.005,
+    "seed": 9100000,
+    "n_samples": 128,
+    "nx": 50,
+    "ny": 50,
+    "t_final": 50.0,
+    "n_t": 101
+  },
+  "note": "sample i uses seed+i, so this set occupies seeds 9100000..9100127",
+  "split": {
+    "X": "u[:, :10]",
+    "Y": "u[:, 10:101]"
+  },
+  "shapes": {
+    "X": [
+      128,
+      10,
+      50,
+      50,
+      2
+    ],
+    "Y": [
+      128,
+      91,
+      50,
+      50,
+      2
+    ]
+  },
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "59625c10fd417fff8b5f9d6e91c0910e5ec400e20b3f771748b2f1b8a5586c9c",
+    "Y_test": "61f749039137057593cc9d62991e237293f95b829320e819bb5e2881e4c229d7"
+  },
+  "generated": "2026-08-28",
+  "machine": "Predictives-Mac-Studio",
+  "seed_disjointness": "max observed training seed 100000 (+2); base 9.1e6"
+}

@@ -1,0 +1,19 @@
+schema_version: 1
+id: kuramoto-sivashinsky
+category: surrogate-modeling
+domain: pde-benchmark
+description: '1-D Kuramoto-Sivashinsky rollout task (conservative form, L=64, 256 points, chaotic attractor):
+  given the first 10 frames of u(x, t) at dt=0.2, predict the next 100 frames (about 1.8 Lyapunov times).
+  Simulator is the exponax JAX library (APEBench; MIT licence), following the PDE-Refiner configuration.
+
+  '
+difficulty: medium
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: pdebench_nrmse
+  type: numeric
+  op: <
+timeout_seconds: 7200

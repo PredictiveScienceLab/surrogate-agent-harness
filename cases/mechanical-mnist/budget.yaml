@@ -1,0 +1,10 @@
+budget:
+  session:
+    max_seconds: 10800
+simulator:
+  max_calls:
+    fine: 150
+  seconds_per_call:
+    fine: 67
+    coarse: 0.16
+  cores_per_request: 32

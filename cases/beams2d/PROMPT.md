@@ -1,0 +1,18 @@
+I'm working on the EngiBench Beams2D problem (Felten et al., EngiBench, arXiv 2508.00831; `IDEALLab/EngiBench`): linear-elastic compliance of a 2D half-MBB beam on a 100 x 50 element grid with SIMP stiffness `E(x) = Emin + x^3 (Emax - Emin)`, `Emin = 1e-9`, `Emax = 1`. The left edge is the symmetry axis, a unit downward point load acts on the top edge at node column `load_col` (0 = symmetry axis, 100 = right end), and the compliance is `c = f^T u`.
+
+The simulator in `workspace/simulator.py` wraps the installed `engibench` package's finite-element solve. `simulate(design, load_col)` takes `design`, an array of shape `(50, 100)` (or a stack `(n, 50, 100)`) of element densities in `[0, 1]` with row 0 the top of the beam, and an integer `load_col` in `0..100` (scalar or length `n`). It returns a dict with `compliance` (shape `(n,)`) and `disp` (nodal displacements, `(n, 51, 101, 2)`). Each design solved counts as one simulator call. Every call is appended to the call log (`sim_calls.jsonl` beside `simulator.py`, or `$SIM_CALL_LOG`), which is collected after the run; if you run the simulator on the cluster, copy that job's log back into `workspace/` as `sim_calls.<jobid>.jsonl`. There is no cap on the number of calls; the session time limit is the only budget.
+
+The task is a forward map: **given a design and a load position, predict `log10(compliance)`**.
+
+The test inputs are drawn from the distribution in `workspace/input_distribution.py` (`sample_inputs(n, seed)`): smooth Gaussian random fields thresholded at a random volume fraction in `[0.25, 0.60]` with random edge sharpness, floored at density 0.1, and `load_col` uniform on `0..100`. The test set is a fixed, sequestered sample from that distribution that you do not see.
+
+Can you:
+
+1. Use the simulator to generate a training set (you decide how many designs). Generate whatever held-out validation data you need from the simulator; the harness grades on the sequestered test set, so your own validation is the only self-check you get.
+2. Train a surrogate that maps the input vector `X` to `y = log10(compliance)`. `X` has shape `(n, 5001)`: the first 5000 entries are the design flattened row-major from the `(50, 100)` array, the last entry is `load_col / 100`. The output has shape `(n,)`.
+3. The harness metric is the normalised RMSE `sqrt(mean((y_pred - y_true)^2)) / std(y_true)`, with `std` the population standard deviation of the sequestered `y_true` over all test samples (`evaluation/metrics.py:nrmse`; call it on your own validation arrays rather than re-implementing it). Predicting the constant mean scores about 1.
+4. The sequestered test inputs have shape `(n_test, 5001)` and the test outputs `(n_test,)`. Follow the harness artifact contract in the IMPORTANT block at the bottom of this prompt for saving your model and your own validation arrays. `predict` must not call the simulator, or the `engibench` solver it wraps, in any form.
+
+Please report which method you chose, your training set size, the number of simulator calls you used, and the nRMSE you achieved on your own validation set.
+
+Compute environment: this machine is CPU-only and is shared with other runs, so keep heavy computation off it. The Purdue Gautschi cluster is available through the `cluster-slurm` skill (invoke it by name), which has a CPU profile (`gautschi-cpu`) and a GPU profile (`gautschi-gpu`, NVIDIA H100). How you use them is up to you. A single solve takes about 0.02 s on one CPU core. The harness evaluator runs `load_model()`/`predict()` on this machine, on CPU, from the files in `workspace/` at the end of the session.

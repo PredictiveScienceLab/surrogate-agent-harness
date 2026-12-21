@@ -1,0 +1,15 @@
+viscosity: 0.01
+prediction_window:
+  initial_step: 10
+  final_step: 200
+output_shape:
+- n_test
+- 190
+- 1024
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: false
+  threshold: 0.02
+- name: nrmse

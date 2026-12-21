@@ -1,0 +1,6 @@
+output_shape:
+- n_test
+metrics:
+- name: mape
+  threshold: 0.5
+- name: nrmse

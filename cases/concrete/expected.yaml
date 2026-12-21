@@ -1,0 +1,2 @@
+autodiff_capable: true
+nrmse_threshold: 0.35

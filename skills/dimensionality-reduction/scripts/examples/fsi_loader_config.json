@@ -1,0 +1,15 @@
+{
+  "type": "hdf5_field",
+  "data_root": "/path/to/archive",
+  "file_pattern": "run_*/outputs/result*.h5",
+  "field_datasets": {
+    "velocity_x": "/VisualisationVector/0",
+    "velocity_y": "/VisualisationVector/1",
+    "velocity_z": "/VisualisationVector/2",
+    "pressure": "/Pressure/0",
+    "displacement_x": "/DisplacementVector/0",
+    "displacement_y": "/DisplacementVector/1",
+    "displacement_z": "/DisplacementVector/2"
+  },
+  "_comment": "Example config for FSI field surrogate data on Gautschi cluster. Adjust field_datasets paths based on actual HDF5 structure. Use streaming PCA with: python pca_streaming.py --loader-config fsi_loader_config.json --n-fields 7 --target-nrmse 0.001 --output-dir fsi_pca_run"
+}

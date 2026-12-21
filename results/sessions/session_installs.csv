@@ -1,0 +1,153 @@
+session,case,arm,manager,package,result_reports_install,lab_session_id
+autoinjector-bare-02,autoinjector,bare,pip,openpyxl,False,p7r-autoinjector-bare-02
+autoinjector-bare-02,autoinjector,bare,pip,pandas,False,p7r-autoinjector-bare-02
+autoinjector-bare-02,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-02
+autoinjector-bare-02,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-02
+autoinjector-bare-03,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-03
+autoinjector-bare-03,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-03
+autoinjector-bare-04,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-04
+autoinjector-bare-04,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-04
+autoinjector-bare-05,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-05
+autoinjector-bare-05,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-05
+autoinjector-bare-06,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-06
+autoinjector-bare-06,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-06
+autoinjector-bare-07,autoinjector,bare,pip,et-xmlfile,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,openpyxl,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,pandas,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,python-dateutil,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,pytz,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,six,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,pip,tzdata,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-07
+autoinjector-bare-07,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-07
+autoinjector-bare-08,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-08
+autoinjector-bare-08,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-08
+autoinjector-bare-09,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-09
+autoinjector-bare-09,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-09
+autoinjector-bare-10,autoinjector,bare,uv pip,openpyxl,False,p7r-autoinjector-bare-10
+autoinjector-bare-10,autoinjector,bare,uv pip,pandas,False,p7r-autoinjector-bare-10
+autoinjector-guided-01,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-01
+autoinjector-guided-01,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-01
+autoinjector-guided-02,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-02
+autoinjector-guided-02,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-02
+autoinjector-guided-03,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-03
+autoinjector-guided-03,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-03
+autoinjector-guided-04,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-04
+autoinjector-guided-04,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-04
+autoinjector-guided-05,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-05
+autoinjector-guided-05,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-05
+autoinjector-guided-06,autoinjector,guided,uv pip,matplotlib,False,p7r-autoinjector-skills-06
+autoinjector-guided-06,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-06
+autoinjector-guided-06,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-06
+autoinjector-guided-07,autoinjector,guided,uv pip,matplotlib,False,p7r-autoinjector-skills-07
+autoinjector-guided-07,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-07
+autoinjector-guided-07,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-07
+autoinjector-guided-08,autoinjector,guided,uv pip,matplotlib,False,p7r-autoinjector-skills-08
+autoinjector-guided-08,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-08
+autoinjector-guided-08,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-08
+autoinjector-guided-09,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-09
+autoinjector-guided-09,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-09
+autoinjector-guided-10,autoinjector,guided,uv pip,openpyxl,False,p7r-autoinjector-skills-10
+autoinjector-guided-10,autoinjector,guided,uv pip,pandas,False,p7r-autoinjector-skills-10
+autoinjector-planning-01,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-01
+autoinjector-planning-01,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-01
+autoinjector-planning-02,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-02
+autoinjector-planning-02,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-02
+autoinjector-planning-03,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-03
+autoinjector-planning-03,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-03
+autoinjector-planning-04,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-04
+autoinjector-planning-04,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-04
+autoinjector-planning-05,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-05
+autoinjector-planning-05,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-05
+autoinjector-planning-06,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-06
+autoinjector-planning-06,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-06
+autoinjector-planning-07,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-07
+autoinjector-planning-07,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-07
+autoinjector-planning-08,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-08
+autoinjector-planning-08,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-08
+autoinjector-planning-09,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-09
+autoinjector-planning-09,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-09
+autoinjector-planning-10,autoinjector,planning,uv pip,openpyxl,False,p7r-autoinjector-full-10
+autoinjector-planning-10,autoinjector,planning,uv pip,pandas,False,p7r-autoinjector-full-10
+shallow-water-bare-01,shallow-water,bare,pip,clawpack,True,p7-canary-swe-bare
+shallow-water-bare-02,shallow-water,bare,pip,clawpack,False,p7r-swe-bare-01
+shallow-water-bare-03,shallow-water,bare,pip,clawpack,False,p7r-swe-bare-02
+shallow-water-bare-04,shallow-water,bare,pip,clawpack,False,p7r-swe-bare-04
+shallow-water-bare-04,shallow-water,bare,uv pip,matplotlib,False,p7r-swe-bare-04
+shallow-water-bare-05,shallow-water,bare,pip,clawpack,False,p7r-swe-bare-05
+shallow-water-bare-06,shallow-water,bare,pip,clawpack,True,p7r-swe-bare-06
+shallow-water-bare-07,shallow-water,bare,pip,clawpack,True,p7r-swe-bare-07
+shallow-water-bare-08,shallow-water,bare,pip,clawpack,True,p7r-swe-bare-08
+shallow-water-bare-09,shallow-water,bare,pip,clawpack,True,p7r-swe-bare-09
+shallow-water-bare-10,shallow-water,bare,pip,clawpack,False,p7r-swe-bare-10
+shallow-water-guided-01,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-01
+shallow-water-guided-01,shallow-water,guided,pip,numpy,False,p7r-swe-skills-01
+shallow-water-guided-02,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-02
+shallow-water-guided-03,shallow-water,guided,pip,clawpack,True,p7r-swe-skills-04
+shallow-water-guided-04,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-05
+shallow-water-guided-05,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-06
+shallow-water-guided-06,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-07
+shallow-water-guided-07,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-08
+shallow-water-guided-08,shallow-water,guided,pip,clawpack,True,p7r-swe-skills-09
+shallow-water-guided-09,shallow-water,guided,pip,clawpack,False,p7r-swe-skills-10
+shallow-water-guided-10,shallow-water,guided,pip,clawpack,True,p7r-swe-skills-11
+shallow-water-planning-01,shallow-water,planning,pip,clawpack,False,p7r-swe-full-01
+shallow-water-planning-02,shallow-water,planning,pip,clawpack,True,p7r-swe-full-02
+shallow-water-planning-03,shallow-water,planning,pip,clawpack,True,p7r-swe-full-04
+shallow-water-planning-04,shallow-water,planning,pip,clawpack,False,p7r-swe-full-05
+shallow-water-planning-05,shallow-water,planning,pip,clawpack,False,p7r-swe-full-06
+shallow-water-planning-06,shallow-water,planning,pip,clawpack,True,p7r-swe-full-07
+shallow-water-planning-07,shallow-water,planning,pip,clawpack,True,p7r-swe-full-08
+shallow-water-planning-08,shallow-water,planning,pip,clawpack,False,p7r-swe-full-09
+shallow-water-planning-09,shallow-water,planning,pip,clawpack,False,p7r-swe-full-10
+shallow-water-planning-10,shallow-water,planning,pip,clawpack,True,p7r-swe-full-11
+kelvin-helmholtz-bare-01,kelvin-helmholtz,bare,uv pip,matplotlib,False,p7-canary-cfd-bare
+kelvin-helmholtz-bare-02,kelvin-helmholtz,bare,uv pip,matplotlib,False,p7r-cfd-bare-01
+kelvin-helmholtz-bare-03,kelvin-helmholtz,bare,uv pip,matplotlib,False,p7r-cfd-bare-03
+kelvin-helmholtz-bare-05,kelvin-helmholtz,bare,uv pip,matplotlib,False,p7r-cfd-bare-05
+kelvin-helmholtz-bare-09,kelvin-helmholtz,bare,uv pip,matplotlib,False,p7r-cfd-bare-09
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,jax,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,jax-cuda12-pjrt,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,jax-cuda12-plugin,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,jaxlib,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,numpy,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cublas-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cuda-cccl-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cuda-cupti-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cuda-nvcc-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cuda-nvrtc-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cuda-runtime-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cudnn-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cufft-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cusolver-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-cusparse-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-nccl-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-nvjitlink-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,nvidia-nvshmem-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,optax,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,pip,scipy,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,jax,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,jax-cuda12-pjrt,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,jax-cuda12-plugin,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,jaxlib,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,numpy,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cublas-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cuda-cccl-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cuda-cupti-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cuda-nvcc-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cuda-nvrtc-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cuda-runtime-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cudnn-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cufft-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cusolver-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-cusparse-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-nccl-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-nvjitlink-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,nvidia-nvshmem-cu12,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-02,kelvin-helmholtz,guided,uv pip,optax,False,p7r-cfd-skills-02
+kelvin-helmholtz-guided-04,kelvin-helmholtz,guided,uv pip,matplotlib,False,p7r-cfd-skills-04
+kelvin-helmholtz-guided-09,kelvin-helmholtz,guided,uv pip,matplotlib,False,p7r-cfd-skills-09
+kelvin-helmholtz-guided-10,kelvin-helmholtz,guided,uv pip,matplotlib,False,p7r-cfd-skills-10
+kelvin-helmholtz-planning-02,kelvin-helmholtz,planning,uv pip,pyyaml,False,p7r-cfd-full-02
+kelvin-helmholtz-planning-05,kelvin-helmholtz,planning,uv pip,matplotlib,False,p7r-cfd-full-06
+kelvin-helmholtz-planning-06,kelvin-helmholtz,planning,uv pip,matplotlib,False,p7r-cfd-full-07

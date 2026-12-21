@@ -1,0 +1,22 @@
+schema_version: 1
+id: kelvin-helmholtz
+category: surrogate-modeling
+domain: pde-benchmark
+description: 'Reproduce the PDEBench 2D Compressible Navier-Stokes Kelvin-Helmholtz instability benchmark
+  task: predict the spatiotemporal evolution of (density, velocity_x, velocity_y, pressure) given the
+  first few timesteps of an initial-condition rollout. Simulator is the patched JAX FVM solver (HLLC +
+  directionally-split viscosity) from PDEBench''s `CFD_multi_Hydra.py` with `init_mode_Multi="KHs"` and
+  `bc="KHI"` (periodic in x, transmissive in y).
+
+  '
+difficulty: hard
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: pdebench_nrmse
+  type: numeric
+  op: <
+  threshold: 0.3
+timeout_seconds: 10800

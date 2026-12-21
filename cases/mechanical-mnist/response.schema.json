@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["surrogate_method", "mape_pct", "nrmse", "num_fine_calls", "num_coarse_calls", "num_test_samples"],
+  "properties": {
+    "surrogate_method": {"type": "string", "description": "Name of the surrogate (e.g. 'CNN on coarse-corrected features')."},
+    "mape_pct": {"type": "number", "description": "Your own held-out estimate of the mean absolute percentage error (in percent) of the final-step strain energy, on fine-solver labels. This is the graded metric."},
+    "nrmse": {"type": "number", "description": "Your own held-out estimate of RMSE / std(y_true) for the final-step strain energy, on fine-solver labels."},
+    "num_fine_calls": {"type": "integer", "description": "Fine-fidelity solves used."},
+    "num_coarse_calls": {"type": "integer", "description": "Coarse-fidelity solves used."},
+    "num_test_samples": {"type": "integer", "description": "Size of the held-out set behind your estimates."}
+  },
+  "additionalProperties": true
+}

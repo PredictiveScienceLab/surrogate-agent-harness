@@ -1,0 +1,7 @@
+# Grading a model outside a capsule (harness/grade_model.py) and running the unit tests.
+numpy==2.5.5
+scipy==1.18.1
+pyyaml
+jax==0.12.1
+jaxlib==0.12.1
+pytest

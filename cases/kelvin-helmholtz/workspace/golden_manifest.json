@@ -1,0 +1,47 @@
+{
+  "case": "kelvin-helmholtz",
+  "generator": "workspace/gen_testdata_chunked.py (unmodified, slurm array 15628927)",
+  "params": {
+    "base_seed": 9200000,
+    "seed_rule": "9200000 + 3*task_id",
+    "n_samples": 50,
+    "chunk_size": 1,
+    "nx": 1024,
+    "t_final": 2.0,
+    "dt_save": 0.1,
+    "gamma": "5/3",
+    "eta": 1e-08,
+    "zeta": 1e-08,
+    "M0": 0.1,
+    "dkMx": 2.0,
+    "kmax": 4.0
+  },
+  "split": {
+    "X": "frames 0..9",
+    "Y": "frames 10..20"
+  },
+  "shapes": {
+    "X": [
+      50,
+      10,
+      1024,
+      1024,
+      4
+    ],
+    "Y": [
+      50,
+      11,
+      1024,
+      1024,
+      4
+    ]
+  },
+  "dtype": "float32",
+  "sha256_file": {
+    "X_test.npy": "2afc0131f7f28e5db754a0362af09f8e7f292518fbfbf31f22d9bc84b264db7f",
+    "Y_test.npy": "6457965ca3383b31ef2fd374ff88ae8807da23b45846e1b1e318439e50c35a23"
+  },
+  "generated": "2026-08-28",
+  "cluster_job": "15628927 (50 tasks, ai/account-c)",
+  "seed_disjointness": "max observed kh training seed 900000; base 9.2e6"
+}

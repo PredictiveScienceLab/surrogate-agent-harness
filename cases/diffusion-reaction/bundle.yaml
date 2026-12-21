@@ -1,0 +1,20 @@
+schema_version: 1
+id: diffusion-reaction
+category: surrogate-modeling
+domain: pde-benchmark
+description: 'Reproduce the PDEBench 2D Diffusion-Reaction (FitzHugh-Nagumo) benchmark task: predict the
+  spatiotemporal evolution of the coupled (u, v) fields given the first 10 timesteps. Simulator is the
+  scipy solve_ivp solver vendored from PDEBench (NeurIPS 2022).
+
+  '
+difficulty: hard
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: pdebench_nrmse
+  type: numeric
+  op: <
+  threshold: 0.2
+timeout_seconds: 7200

@@ -1,0 +1,7 @@
+# The vendored simulator was written against jax 0.4.18 but runs unmodified on
+# current jax (validated on jax 0.8.2 in iar capsules and 0.9.x on Gautschi GPU
+# with numpy 2.x). Pins relaxed to lower bounds so the cluster's GPU jaxlib build
+# is usable; do not hard-pin 0.4.18.
+jax>=0.4.18
+jaxlib>=0.4.18
+numpy

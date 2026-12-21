@@ -1,0 +1,9 @@
+arm,read_deadline_file,n,at_time_limit,not_at_time_limit,at_time_limit_pass
+bare,yes,87,0,87,0
+bare,no,13,5,8,1
+guided,yes,64,1,63,0
+guided,no,36,21,15,16
+planning,yes,100,0,100,0
+planning,no,0,0,0,0
+all,yes,251,1,250,0
+all,no,49,26,23,17

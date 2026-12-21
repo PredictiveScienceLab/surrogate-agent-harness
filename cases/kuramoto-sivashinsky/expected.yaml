@@ -1,0 +1,17 @@
+domain_length: 64.0
+num_points: 256
+dt_save: 0.2
+n_input_frames: 10
+prediction_window:
+  initial_step: 10
+  final_step: 110
+output_shape:
+- n_test
+- 100
+- 256
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: false
+  threshold: 0.01

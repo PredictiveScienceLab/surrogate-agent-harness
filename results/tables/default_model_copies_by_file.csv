@@ -1,0 +1,7 @@
+default_file,n_sessions,n_guided,n_planning,n_with_unchanged_copy,n_with_edited_copy,n_with_both
+regression/workspace_model.py,39,20,19,38,1,0
+regression/model.py,37,24,13,15,23,1
+regression/train.py,29,19,10,6,24,1
+regression/model_nn.py,24,11,13,16,10,2
+regression/train_nn.py,21,9,12,12,11,2
+neural-operator/fno.py,13,10,3,8,5,0

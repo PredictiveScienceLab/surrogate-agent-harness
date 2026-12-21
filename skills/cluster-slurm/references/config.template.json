@@ -1,0 +1,313 @@
+{
+  "config_version": 2,
+  "default_profile": "gautschi-cpu",
+  "gpu_profile": "gautschi-gpu",
+  "local_runs_dir": ".codex/cluster-runs",
+  "routing": {
+    "gpu_indicators": [
+      "torch.cuda",
+      "jax[cuda]",
+      "tensorflow-gpu",
+      "--device cuda",
+      "--device gpu",
+      "--gpus",
+      "nvidia-smi",
+      "cupy",
+      "cuda"
+    ],
+    "auto_fallback_to_gpu_on_signatures": true,
+    "gpu_required_error_signatures": [
+      "no cuda gpus are available",
+      "torch not compiled with cuda enabled",
+      "cuda driver version is insufficient",
+      "found no nvidia driver",
+      "no gpu devices available",
+      "jaxlib is built against cuda",
+      "cuda error"
+    ]
+  },
+  "execution": {
+    "allow_custom_env_override": false,
+    "discovery_cache": {
+      "enabled": true,
+      "ttl_seconds": 1800
+    },
+    "transport": {
+      "retry_enabled": true,
+      "max_retries": 2,
+      "base_delay_seconds": 1.0,
+      "max_delay_seconds": 8.0,
+      "jitter_seconds": 0.25,
+      "timeout_seconds": 900
+    },
+    "auto_package_repair": {
+      "enabled": true,
+      "max_repairs_per_run": 3,
+      "preflight_max_rounds": 3,
+      "preflight_timeout_seconds": 5400,
+      "installer_order": [
+        "conda",
+        "pip"
+      ],
+      "prefer_pip_modules": [],
+      "prefer_pip_modules_by_accelerator": {
+        "cpu": [],
+        "gpu": [
+          "jax",
+          "jaxlib",
+          "torch",
+          "tensorflow"
+        ]
+      },
+      "conda_install_args": [
+        "-y"
+      ],
+      "conda_channels": [],
+      "conda_channels_by_accelerator": {
+        "cpu": [],
+        "gpu": []
+      },
+      "pip_install_args": [
+        "--disable-pip-version-check",
+        "--no-cache-dir",
+        "--upgrade"
+      ],
+      "enforce_accelerator_compatibility": true,
+      "module_to_package": {
+        "cv2": "opencv-python",
+        "PIL": "Pillow",
+        "sklearn": "scikit-learn",
+        "yaml": "pyyaml",
+        "torch": "torch"
+      },
+      "profile_overrides": {
+        "gautschi-gpu": {
+          "module_to_package": {
+            "jax": "jax[cuda12]",
+            "jaxlib": "jax[cuda12]"
+          }
+        },
+        "gilbreth-gpu": {
+          "module_to_package": {
+            "jax": "jax[cuda12]",
+            "jaxlib": "jax[cuda12]"
+          }
+        },
+        "bell-gpu": {
+          "module_to_package": {
+            "jax": "jax[cuda12]",
+            "jaxlib": "jax[cuda12]"
+          }
+        }
+      }
+    }
+  },
+  "profiles": {
+    "gautschi-cpu": {
+      "ssh_target": "username@gautschi.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/gautschi/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module load external",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.12.5"
+      ],
+      "slurm_defaults": {
+        "partition": "cpu",
+        "account": "your-cpu-account",
+        "time": "01:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 4,
+        "mem": "8G",
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    },
+    "gautschi-gpu": {
+      "ssh_target": "username@gautschi.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/gautschi/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module load modtree/gpu",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.12.5",
+        "unset LD_LIBRARY_PATH"
+      ],
+      "slurm_defaults": {
+        "partition": "ai",
+        "account": "your-gpu-account",
+        "qos": "normal",
+        "time": "02:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 14,
+        "mem": "16G",
+        "gpus_per_node": 1,
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    },
+    "gilbreth-cpu": {
+      "ssh_target": "username@gilbreth.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/gilbreth/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module load external",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.12.5"
+      ],
+      "slurm_defaults": {
+        "partition": "a100-40gb",
+        "account": "your-gilbreth-account",
+        "qos": "normal",
+        "time": "02:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 4,
+        "mem": "50G",
+        "gres": "gpu:1",
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    },
+    "gilbreth-gpu": {
+      "ssh_target": "username@gilbreth.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/gilbreth/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.12.5"
+      ],
+      "slurm_defaults": {
+        "partition": "a100-40gb",
+        "account": "your-gilbreth-account",
+        "qos": "normal",
+        "time": "02:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 4,
+        "mem": "50G",
+        "gres": "gpu:1",
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    },
+    "bell-cpu": {
+      "ssh_target": "username@bell.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/bell/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module load modtree/cpu",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.8.5"
+      ],
+      "slurm_defaults": {
+        "partition": "cpu",
+        "account": "your-bell-account",
+        "time": "01:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 5,
+        "mem": "8G",
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    },
+    "bell-gpu": {
+      "ssh_target": "username@bell.rcac.purdue.edu",
+      "ssh_options": [],
+      "remote_root": "/scratch/bell/$USER/codex-runs",
+      "scheduler": "slurm",
+      "login_shell": true,
+      "python_command": "python3",
+      "submit_args": [],
+      "module_init_scripts": [
+        "/etc/profile",
+        "/etc/profile.d/modules.sh",
+        "/usr/share/lmod/lmod/init/bash",
+        "/usr/share/Modules/init/bash"
+      ],
+      "setup_commands": [
+        "module --force purge",
+        "module load modtree/cpu",
+        "module use $HOME/privatemodules",
+        "module load conda-env/mypackages-py3.8.5"
+      ],
+      "slurm_defaults": {
+        "partition": "gpu",
+        "account": "your-bell-account",
+        "qos": "normal",
+        "time": "02:00:00",
+        "nodes": 1,
+        "ntasks": 1,
+        "cpus_per_task": 64,
+        "mem": "128G",
+        "gpus_per_node": 1,
+        "output": "slurm-%j.out",
+        "error": "slurm-%j.err",
+        "modules": []
+      }
+    }
+  }
+}

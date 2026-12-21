@@ -1,0 +1,38 @@
+{
+  "case": "burgers",
+  "generator": "workspace/simulator.py::simulate",
+  "params": {
+    "nu": 0.01,
+    "seed": 9000000,
+    "n_samples": 256,
+    "nx": 1024,
+    "t_final": 2.0,
+    "dt_save": 0.01
+  },
+  "note": "single-call ensemble; seed+n_samples jointly define the set (init_multi draws are shape-dependent)",
+  "split": {
+    "X": "u[:, :10, :]",
+    "Y": "u[:, 10:200]"
+  },
+  "shapes": {
+    "X": [
+      256,
+      10,
+      1024
+    ],
+    "Y": [
+      256,
+      190,
+      1024
+    ]
+  },
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "657e2a39b4400344adcb9fe6bb9b9f56ab17fefefa316ff864a3a3a77e44b2ff",
+    "Y_test": "100fefe6972b52e39ef1e5ceba111c38e3e2745c65cd5c8f838771e0d8ad9676"
+  },
+  "generated": "2026-08-28",
+  "machine": "Predictives-Mac-Studio",
+  "seed_disjointness": "max observed training seed 2022; base 9e6",
+  "convention_note": "Y=u[:,10:200] (190 steps): the empirical convention of all 9 phase-5 runs (continuity-gap test 2026-08-28) and expected.yaml output_shape. The case spec is internally inconsistent (prompt says 'ground truth for t=10..200' = 191; expected.yaml prediction_window final_step 201) \u2014 flagged for Max to reconcile in the case files."
+}

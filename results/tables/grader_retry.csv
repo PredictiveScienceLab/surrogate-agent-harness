@@ -1,0 +1,4 @@
+warm_required_reproduce,n,n_pass,n_fail,n_fail_with_grader_error,sessions_if_few
+True,0,0,0,0,
+False,295,283,12,0,
+absent,5,0,5,5,autoinjector-bare-01; autoinjector-bare-06; autoinjector-bare-07; concrete-bare-07; shallow-water-bare-08

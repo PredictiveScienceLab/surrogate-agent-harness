@@ -1,0 +1,25 @@
+schema_version: 1
+id: concrete
+category: surrogate-modeling
+domain: civil-engineering
+description: 'Build a surrogate for predicting concrete compressive strength from mixture composition.
+  Real-world regression case: 8D inputs (cement, slag, fly ash, water, superplasticizer, aggregates, age),
+  scalar output (MPa), 1030 observations (996 distinct input vectors), nonlinear relationships. Fixed
+  group split (rows with identical inputs stay together): 721 train and 154 val shipped to the agent,
+  155 test rows sequestered and graded host-side on nrmse = RMSE / std(y_test).
+
+  '
+difficulty: medium
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: nrmse
+  type: numeric
+  op: <
+  threshold: 0.35
+- field: autodiff_capable
+  type: exact_match
+  expected: true
+timeout_seconds: 3600

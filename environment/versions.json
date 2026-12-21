@@ -1,0 +1,8 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "claude_code_version": "2.1.312",
+  "capsule_python": "CPython 3.12",
+  "capsule_platform": "macOS, Apple silicon",
+  "source": "harness/p7_pins.json"
+}

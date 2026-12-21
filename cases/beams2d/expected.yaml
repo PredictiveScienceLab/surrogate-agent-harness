@@ -1,0 +1,6 @@
+output_shape:
+- n_test
+- 1
+metrics:
+- name: nrmse
+  threshold: 0.075

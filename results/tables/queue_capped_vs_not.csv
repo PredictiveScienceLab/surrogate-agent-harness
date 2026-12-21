@@ -1,0 +1,5 @@
+group,jobs,n_sessions,n_sessions_with_jobs,n_jobs,n_jobs_started,wait_per_job_median_s,wait_per_job_max_s,held_per_job_median_s,queue_per_job_median_s,queue_per_job_max_s,session_h_total,share_of_session_time_waiting_pct,share_waiting_with_nothing_running_pct,share_waiting_median_session_pct
+"guided, at the limit, not Autoinjector",all,13,13,64,59,45,4272,3,37,358,38.2,11.1,2.7,4.4
+"guided, not at the limit, not Autoinjector",all,77,67,395,365,40,3365,0,31,1836,178.5,14.4,2.5,10.7
+"bare, not Autoinjector",all,90,80,455,430,43,5706,4,29,1176,225.4,9.0,2.4,3.7
+"planning, not Autoinjector",all,90,80,427,401,36,3498,0,28,3077,215.4,10.4,2.5,5.6

@@ -1,0 +1,31 @@
+package,n_sessions,n_bare,n_guided,n_planning,cases
+clawpack,30,10,10,10,shallow-water 30
+openpyxl,29,9,10,10,autoinjector 29
+pandas,29,9,10,10,autoinjector 29
+matplotlib,14,6,6,2,kelvin-helmholtz 10; autoinjector 3; shallow-water 1
+numpy,2,0,2,0,kelvin-helmholtz 1; shallow-water 1
+et-xmlfile,1,1,0,0,autoinjector 1
+jax,1,0,1,0,kelvin-helmholtz 1
+jax-cuda12-pjrt,1,0,1,0,kelvin-helmholtz 1
+jax-cuda12-plugin,1,0,1,0,kelvin-helmholtz 1
+jaxlib,1,0,1,0,kelvin-helmholtz 1
+nvidia-cublas-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cuda-cccl-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cuda-cupti-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cuda-nvcc-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cuda-nvrtc-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cuda-runtime-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cudnn-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cufft-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cusolver-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-cusparse-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-nccl-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-nvjitlink-cu12,1,0,1,0,kelvin-helmholtz 1
+nvidia-nvshmem-cu12,1,0,1,0,kelvin-helmholtz 1
+optax,1,0,1,0,kelvin-helmholtz 1
+python-dateutil,1,1,0,0,autoinjector 1
+pytz,1,1,0,0,autoinjector 1
+pyyaml,1,0,0,1,kelvin-helmholtz 1
+scipy,1,0,1,0,kelvin-helmholtz 1
+six,1,1,0,0,autoinjector 1
+tzdata,1,1,0,0,autoinjector 1

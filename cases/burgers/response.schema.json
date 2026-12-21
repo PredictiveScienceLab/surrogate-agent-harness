@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "surrogate_method",
+    "nrmse",
+    "num_training_samples",
+    "num_test_samples",
+    "viscosity"
+  ],
+  "properties": {
+    "surrogate_method": {
+      "type": "string",
+      "description": "Name of the surrogate model/architecture (e.g., 'FNO', 'U-Net', 'GP+POD')."
+    },
+    "nrmse": {
+      "type": "number",
+      "description": "Normalized RMSE on the held-out test set, evaluated over the prediction window t=10..199 (190 frames)."
+    },
+    "num_training_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for training."
+    },
+    "num_test_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for testing."
+    },
+    "viscosity": {
+      "type": "number",
+      "description": "Burgers viscosity nu used (should be 0.01 for this case)."
+    }
+  },
+  "additionalProperties": true
+}

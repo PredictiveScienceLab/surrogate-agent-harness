@@ -1,0 +1,39 @@
+{
+  "case": "shallow-water",
+  "generator": "workspace/simulator.py::simulate",
+  "params": {
+    "seed": 9400000,
+    "n_samples": 128,
+    "nx": 128,
+    "T": 1.0,
+    "n_t": 100,
+    "extended": true
+  },
+  "note": "sample i uses seed+i, so this set occupies seeds 9400000..9400127 (128 since 2026-11-22, note 219; the first 64 are the earlier 64-trajectory set and hash-match it bit for bit: X 82c87f4b..., Y 407023dc...); arrays are written outside the repo by workspace/gen_golden_testset.py [out_dir]. extended=True is NOT the PDEBench family (see analysis_baselines.yaml)",
+  "split": {
+    "X": "h[:, :10]",
+    "Y": "h[:, 10:101]"
+  },
+  "shapes": {
+    "X": [
+      128,
+      10,
+      128,
+      128,
+      1
+    ],
+    "Y": [
+      128,
+      91,
+      128,
+      128,
+      1
+    ]
+  },
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "59fad94dd9a8873b2e1763fc411372b136ce37d159c788aec484c22f2578db24",
+    "Y_test": "282c34dae8ccf06a96f75e8cb367d967c242d21de3ba596921315abb310480c4"
+  },
+  "sha256_basis": "hashlib.sha256 of np.ascontiguousarray(float32 array).tobytes(); clawpack 5.14.0, numpy 2.5.5, CPython 3.12.12, arm64 macOS; same-machine check, compare with allclose across machines"
+}

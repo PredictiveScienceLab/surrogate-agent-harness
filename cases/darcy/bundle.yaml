@@ -1,0 +1,20 @@
+schema_version: 1
+id: darcy
+category: surrogate-modeling
+domain: pde-benchmark
+description: 'PDEBench 2D Darcy flow task: learn the map from the diffusion-coefficient field a(x) on
+  a 128x128 grid to the steady-state solution u(x) of -div(a grad u) = beta with u = 0 on the boundary.
+  Simulator is a sparse finite-volume solve with PDEBench''s coefficient model (Takamoto et al., NeurIPS
+  2022).
+
+  '
+difficulty: medium
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: pdebench_nrmse
+  type: numeric
+  op: <
+timeout_seconds: 7200

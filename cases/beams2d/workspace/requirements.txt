@@ -1,0 +1,7 @@
+# Simulator dependencies. numpy and scipy follow the study's pinned environment (already installed); checked 2026-11-22:
+# the first three golden samples regenerate bit for bit under them. The pilot (2026-11-20) used numpy 2.4.6, scipy 1.17.1.
+# The agent's own surrogate stack (JAX etc.) is separate and is NOT pinned here.
+engibench[beams2d]==0.2.0
+numpy==2.5.5
+scipy==1.18.1
+cvxopt==1.3.3

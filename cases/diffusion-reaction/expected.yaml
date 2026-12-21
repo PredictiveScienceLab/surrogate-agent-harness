@@ -1,0 +1,19 @@
+Du: 0.001
+Dv: 0.005
+k: 0.005
+prediction_window:
+  initial_step: 10
+  final_step: 101
+output_shape:
+- n_test
+- 91
+- 50
+- 50
+- 2
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: true
+  threshold: 0.2
+- name: nrmse

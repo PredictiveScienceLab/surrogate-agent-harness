@@ -1,0 +1,33 @@
+{
+  "case": "kuramoto-sivashinsky",
+  "status": "in force (gate 0.01 set 2026-11-21; manifest keys renamed X/Y -> X_test/Y_test 2026-11-21, arrays unchanged)",
+  "generator": "workspace/simulator.py::simulate",
+  "params": {
+    "seed": 9500000,
+    "n_samples": 128,
+    "n_frames": 110
+  },
+  "note": "sample i uses seed+i, so this set occupies seeds 9500000..9500127; arrays are written outside the repo by workspace/gen_golden_testset.py [out_dir] (SIM_LOG_DISABLE=1). Reference = float32 CPU output (jax 0.12.1, exponax 0.2.1, arm64 macOS); regenerated bitwise-identically on the same machine/env (checked 2026-11-20), but the system is chaotic, so a regeneration on another device/version will differ at late frames: grade against the stored arrays, never against a regeneration.",
+  "split": {
+    "X": "u[:, :10]",
+    "Y": "u[:, 10:110]"
+  },
+  "shapes": {
+    "X_test": [
+      128,
+      10,
+      256
+    ],
+    "Y_test": [
+      128,
+      100,
+      256
+    ]
+  },
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "eac1a2cfd6c36190b4bbba4ff15fe5703cf89c3af16b885bffd01f2da8848fc9",
+    "Y_test": "e92a8236ba912b62fd47746d914392200ff8b2b6205b30d308d06d7fcc821e75"
+  },
+  "arrays_location": "cases/kuramoto-sivashinsky/workspace/{X_test,Y_test}.npy on the laptop and the Studio (gitignored, sequestered from capsules). Generated in a session scratch directory on 2026-11-20, then moved."
+}

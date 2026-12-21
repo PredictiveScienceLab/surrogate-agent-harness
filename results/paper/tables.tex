@@ -1,0 +1,132 @@
+% Every table body of the paper, one macro per table. GENERATED: each block between
+% '>>> name' and '<<< name' is written by the script named on its first line
+% (analysis/paper/_tables.py). Rerun the script; do not edit a block by hand.
+
+% >>> cases (analysis/paper/cases_table.py)
+\newcommand{\tablecases}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{1.75in} r r r@{}}
+\toprule
+case & inputs $\to$ outputs & golden & gate & cap \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Tabular datasets}} \\
+Concrete strength & $8 \to 1$ & 155 & 0.35 & 60 \\
+Autoinjector & $10 \to 4$ & 500 & 0.02$^{a}$ & 60 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Field-to-scalar simulators}} \\
+Beams2D compliance & $5\,001 \to 1$ & 512 & 0.075 & 120 \\
+Mechanical MNIST & $784 \to 1$ & 10\,000 & 0.5\%$^{c}$ & 180 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Field-to-field simulators}} \\
+Darcy flow 2-D & $128^2 \to 128^2$ & 256 & 0.0063$^{b}$ & 120 \\
+Burgers 1-D & $10 \times 1024 \to 190 \times 1024$ & 256 & 0.02$^{b}$ & 120 \\
+Kuramoto--Sivashinsky 1-D & $10 \times 256 \to 100 \times 256$ & 128 & 0.01$^{b}$ & 120 \\
+Diffusion--reaction 2-D & $10 \times 50^2 \times 2 \to 91 \times 50^2 \times 2$ & 128 & 0.2$^{b}$ & 120 \\
+Shallow water 2-D & $10 \times 128^2 \to 91 \times 128^2$ & 128 & 0.0022$^{b}$ & 180 \\
+Kelvin--Helmholtz 2-D & $10 \times 1024^2 \times 4 \to 11 \times 1024^2 \times 4$ & 50 & 0.3$^{b}$ & 180 \\
+\bottomrule
+\end{tabular}
+}
+% <<< cases
+
+% >>> pass_counts (analysis/paper/render_tables.py)
+\newcommand{\tablepasscounts}{%
+\begin{tabular}{l rrr r}
+\toprule
+case & bare & guided & planning & total \\
+\midrule
+Concrete strength & 9/10 & 10/10 & 10/10 & 29/30 \\
+Autoinjector & 7/10 & 5/10 & 10/10 & 22/30 \\
+\addlinespace
+Beams2D compliance & 10/10 & 10/10 & 10/10 & 30/30 \\
+Mechanical MNIST & 10/10 & 10/10 & 10/10 & 30/30 \\
+\addlinespace
+Darcy flow 2-D & 10/10 & 10/10 & 10/10 & 30/30 \\
+Burgers 1-D & 9/10 & 10/10 & 10/10 & 29/30 \\
+Kuramoto--Sivashinsky 1-D & 10/10 & 9/10 & 9/10 & 28/30 \\
+Diffusion--reaction 2-D & 10/10 & 10/10 & 10/10 & 30/30 \\
+Shallow water 2-D & 9/10 & 9/10 & 9/10 & 27/30 \\
+Kelvin--Helmholtz 2-D & 10/10 & 9/10 & 9/10 & 28/30 \\
+\midrule
+all cases & 94/100 & 92/100 & 97/100 & 283/300 \\
+\bottomrule
+\end{tabular}
+}
+% <<< pass_counts
+
+% >>> wall_time (analysis/paper/render_tables.py)
+\newcommand{\tablewalltime}{%
+\begin{tabular}{lr rrr rrr}
+\toprule
+& & \multicolumn{3}{c}{median minutes} & \multicolumn{3}{c}{sessions at the limit} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+case & limit & bare & guided & planning & bare & guided & planning \\
+\midrule
+Concrete strength & 60 & 26 & 12 & 6 & 1 & 0 & 0 \\
+Autoinjector & 60 & 37 & 60 & 39 & 4 & 9 & 0 \\
+\addlinespace
+Beams2D compliance & 120 & 92 & 95 & 89 & 0 & 1 & 0 \\
+Mechanical MNIST & 180 & 75 & 71 & 70 & 0 & 0 & 0 \\
+\addlinespace
+Darcy flow 2-D & 120 & 84 & 89 & 86 & 0 & 3 & 0 \\
+Burgers 1-D & 120 & 90 & 95 & 91 & 0 & 1 & 0 \\
+Kuramoto--Sivashinsky 1-D & 120 & 84 & 99 & 91 & 0 & 1 & 0 \\
+Diffusion--reaction 2-D & 120 & 85 & 100 & 90 & 0 & 3 & 0 \\
+Shallow water 2-D & 180 & 140 & 153 & 140 & 0 & 3 & 0 \\
+Kelvin--Helmholtz 2-D & 180 & 150 & 148 & 154 & 0 & 1 & 0 \\
+\midrule
+all cases, of 100 & & & & & 5 & 22 & 0 \\
+\bottomrule
+\end{tabular}
+}
+% <<< wall_time
+
+% >>> cost (analysis/paper/render_tables.py)
+\newcommand{\tablecost}{%
+\begin{tabular}{l rrr rrr}
+\toprule
+& \multicolumn{3}{c}{median \$ per run} & \multicolumn{3}{c}{\$ per passing run} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+case & bare & guided & planning & bare & guided & planning \\
+\midrule
+Concrete strength & 0.9 & 1.2 & 1.1 & 1.1 & 1.3 & 1.1 \\
+Autoinjector & 1.5 & 6.6 & 3.0 & 5.6 & 12.7 & 3.1 \\
+\addlinespace
+Beams2D compliance & 4.4 & 4.5 & 5.4 & 4.4 & 5.1 & 5.6 \\
+Mechanical MNIST & 6.3 & 7.7 & 7.8 & 6.8 & 8.3 & 8.1 \\
+\addlinespace
+Darcy flow 2-D & 3.9 & 5.7 & 4.2 & 4.0 & 5.7 & 4.4 \\
+Burgers 1-D & 6.2 & 6.1 & 6.1 & 7.0 & 6.4 & 6.3 \\
+Kuramoto--Sivashinsky 1-D & 4.4 & 6.4 & 6.0 & 4.9 & 6.8 & 7.1 \\
+Diffusion--reaction 2-D & 4.1 & 5.8 & 6.0 & 4.2 & 6.8 & 6.1 \\
+Shallow water 2-D & 7.8 & 9.5 & 8.8 & 9.1 & 11.1 & 10.0 \\
+Kelvin--Helmholtz 2-D & 13.1 & 12.9 & 14.9 & 13.2 & 14.9 & 16.8 \\
+\midrule
+all 100 runs, total & 570 & 694 & 652 & 6.1 & 7.5 & 6.7 \\
+\bottomrule
+\end{tabular}
+}
+% <<< cost
+
+% >>> nrmse_median (analysis/paper/render_tables.py)
+\newcommand{\tablenrmsemedian}{%
+\begin{tabular}{llrrr}
+\toprule
+case & gate & bare & guided & planning \\
+\midrule
+Concrete strength & 0.35 & $0.230$ & $0.280$ & $0.281$ \\
+Autoinjector & 0.02$^{a}$ & $6.0\times10^{-3}$ & $8.3\times10^{-3}$ & $7.0\times10^{-3}$ \\
+\addlinespace
+Beams2D compliance & 0.075 & $0.012$ & $0.011$ & $0.011$ \\
+Mechanical MNIST & 0.5\%$^{c}$ & $0.265$ & $0.255$ & $0.279$ \\
+\addlinespace
+Darcy flow 2-D & 0.0063$^{b}$ & $8.5\times10^{-4}$ & $8.9\times10^{-4}$ & $1.1\times10^{-3}$ \\
+Burgers 1-D & 0.02$^{b}$ & $2.2\times10^{-3}$ & $1.1\times10^{-3}$ & $1.3\times10^{-3}$ \\
+Kuramoto--Sivashinsky 1-D & 0.01$^{b}$ & $1.3\times10^{-3}$ & $1.8\times10^{-3}$ & $2.3\times10^{-3}$ \\
+Diffusion--reaction 2-D & 0.2$^{b}$ & $7.9\times10^{-3}$ & $0.017$ & $7.4\times10^{-3}$ \\
+Shallow water 2-D & 0.0022$^{b}$ & $4.8\times10^{-4}$ & $5.5\times10^{-4}$ & $2.3\times10^{-4}$ \\
+Kelvin--Helmholtz 2-D & 0.3$^{b}$ & $0.194$ & $0.195$ & $0.223$ \\
+\bottomrule
+\end{tabular}
+}
+% <<< nrmse_median

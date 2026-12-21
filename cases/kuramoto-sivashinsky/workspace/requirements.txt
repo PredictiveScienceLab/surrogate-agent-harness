@@ -1,0 +1,7 @@
+# Simulator: exponax (JAX, MIT).  Validated with exponax 0.2.1, jax/jaxlib 0.12.1, equinox 0.13.8, numpy 2.5.5 on CPython 3.12
+# (arm64 macOS, CPU, float32) and jax 0.12.0.1 + CUDA plugin 0.10.2 / equinox 0.13.4 on the Gautschi H100 node (pilot/pilot_results.json).
+# Float32 is sufficient (JAX default); no x64 needed.  Python >= 3.10 (exponax requires ~=3.10).
+numpy
+jax
+equinox
+exponax==0.2.1

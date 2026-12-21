@@ -1,0 +1,135 @@
+{
+  "arms": [
+    "bare",
+    "guided",
+    "planning"
+  ],
+  "sessions_per_arm": 10,
+  "pins": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "claude_code_version": "2.1.312"
+  },
+  "cases": [
+    {
+      "case": "concrete",
+      "label": "Concrete strength",
+      "group": "Tabular datasets",
+      "metric": "nrmse",
+      "gate": 0.35,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 60,
+      "needs_gpu": false,
+      "golden_test_set_size": 155,
+      "golden_test_set_unit": "rows"
+    },
+    {
+      "case": "autoinjector",
+      "label": "Autoinjector",
+      "group": "Tabular datasets",
+      "metric": "nrmse_per_output",
+      "gate": 0.02,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 60,
+      "needs_gpu": false,
+      "golden_test_set_size": 500,
+      "golden_test_set_unit": "rows"
+    },
+    {
+      "case": "beams2d",
+      "label": "Beams2D compliance",
+      "group": "Field-to-scalar simulators",
+      "metric": "nrmse",
+      "gate": 0.075,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 120,
+      "needs_gpu": true,
+      "golden_test_set_size": 512,
+      "golden_test_set_unit": "designs"
+    },
+    {
+      "case": "mechanical-mnist",
+      "label": "Mechanical MNIST",
+      "group": "Field-to-scalar simulators",
+      "metric": "mape",
+      "gate": 0.5,
+      "gate_unit": "percent",
+      "time_limit_minutes": 180,
+      "needs_gpu": true,
+      "golden_test_set_size": 10000,
+      "golden_test_set_unit": "bitmaps"
+    },
+    {
+      "case": "darcy",
+      "label": "Darcy flow 2-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.0063,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 120,
+      "needs_gpu": true,
+      "golden_test_set_size": 256,
+      "golden_test_set_unit": "fields"
+    },
+    {
+      "case": "burgers",
+      "label": "Burgers 1-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.02,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 120,
+      "needs_gpu": true,
+      "golden_test_set_size": 256,
+      "golden_test_set_unit": "trajectories"
+    },
+    {
+      "case": "kuramoto-sivashinsky",
+      "label": "Kuramoto-Sivashinsky 1-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.01,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 120,
+      "needs_gpu": true,
+      "golden_test_set_size": 128,
+      "golden_test_set_unit": "trajectories"
+    },
+    {
+      "case": "diffusion-reaction",
+      "label": "Diffusion-reaction 2-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.2,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 120,
+      "needs_gpu": true,
+      "golden_test_set_size": 128,
+      "golden_test_set_unit": "trajectories"
+    },
+    {
+      "case": "shallow-water",
+      "label": "Shallow water 2-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.0022,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 180,
+      "needs_gpu": true,
+      "golden_test_set_size": 128,
+      "golden_test_set_unit": "trajectories"
+    },
+    {
+      "case": "kelvin-helmholtz",
+      "label": "Kelvin-Helmholtz 2-D",
+      "group": "Field-to-field simulators",
+      "metric": "pdebench_nrmse",
+      "gate": 0.3,
+      "gate_unit": "ratio",
+      "time_limit_minutes": 180,
+      "needs_gpu": true,
+      "golden_test_set_size": 50,
+      "golden_test_set_unit": "trajectories"
+    }
+  ]
+}

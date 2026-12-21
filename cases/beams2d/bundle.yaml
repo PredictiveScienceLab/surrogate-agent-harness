@@ -1,0 +1,20 @@
+schema_version: 1
+id: beams2d
+category: surrogate-modeling
+domain: structural-mechanics
+description: 'EngiBench Beams2D forward map: (SIMP density design on a 50 x 100 grid, top-edge load position)
+  -> log10 compliance of a half-MBB beam. Simulator is the installed `engibench` package''s FE solve (GPL-3.0),
+  wrapped with a call log.
+
+  '
+difficulty: medium
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: nrmse
+  type: numeric
+  op: <
+  threshold: 0.075
+timeout_seconds: 7200

@@ -1,0 +1,4 @@
+quantity,n,p5,median,p95,min,max
+formula of 01_extract.py / billed,273,1.501,1.619,1.843,1.445,2.012
+refit (leave-one-out) / billed,273,0.913,0.998,1.026,0.841,1.054
+"refit / formula, sessions without a billed cost",27,0.607,0.65,0.705,0.605,0.725

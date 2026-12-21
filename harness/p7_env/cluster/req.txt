@@ -1,0 +1,10 @@
+jax[cuda12]==0.12.1
+numpy==2.5.5
+scipy==1.18.1
+optax==0.2.9
+equinox==0.13.8
+flax==0.12.12
+exponax==0.2.1
+scikit-learn==1.8.0
+h5py
+pyyaml

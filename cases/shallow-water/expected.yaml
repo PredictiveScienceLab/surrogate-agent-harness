@@ -1,0 +1,24 @@
+dam_radius_range:
+- 0.3
+- 0.7
+inner_depth_range:
+- 1.5
+- 2.5
+dam_centre_range:
+- -0.6
+- 0.6
+prediction_window:
+  initial_step: 10
+  final_step: 101
+output_shape:
+- n_test
+- 91
+- 128
+- 128
+- 1
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: true
+  threshold: 0.0022

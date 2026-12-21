@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "surrogate_method",
+    "nrmse",
+    "num_training_samples",
+    "num_test_samples",
+    "gamma",
+    "eta",
+    "zeta",
+    "M0",
+    "dkMx"
+  ],
+  "properties": {
+    "surrogate_method": {
+      "type": "string",
+      "description": "Name of the surrogate model/architecture (e.g., 'FNO2D', 'U-Net2D', 'ConvLSTM')."
+    },
+    "nrmse": {
+      "type": "number",
+      "description": "PDEBench per-channel-normalized nRMSE on the held-out test set, evaluated over the prediction window t=10..20 across the four channels (density, velocity_x, velocity_y, pressure)."
+    },
+    "num_training_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for training."
+    },
+    "num_test_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for testing."
+    },
+    "gamma": {
+      "type": "number",
+      "description": "Adiabatic index gamma used (should be ~1.6667 for this case)."
+    },
+    "eta": {
+      "type": "number",
+      "description": "Shear viscosity eta used (should be 1e-8 for this case)."
+    },
+    "zeta": {
+      "type": "number",
+      "description": "Bulk viscosity zeta used (should be 1e-8 for this case)."
+    },
+    "M0": {
+      "type": "number",
+      "description": "Reference Mach number M0 used (should be 0.1 for this case)."
+    },
+    "dkMx": {
+      "type": "number",
+      "description": "Density-ratio upper bound dkMx used (should be 2.0 for this case)."
+    }
+  },
+  "additionalProperties": true
+}

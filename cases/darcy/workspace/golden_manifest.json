@@ -1,0 +1,36 @@
+{
+  "case": "darcy",
+  "generator": "workspace/simulator.py::simulate",
+  "params": {
+    "beta": 1.0,
+    "seed": 9300000,
+    "n_samples": 256,
+    "nx": 128
+  },
+  "note": "sample i uses seed+i, so this set occupies seeds 9300000..9300255; arrays are written outside the repo by workspace/gen_golden_testset.py [out_dir]",
+  "split": {
+    "X": "a[..., None]",
+    "Y": "u[:, None, ..., None]"
+  },
+  "shapes": {
+    "X": [
+      256,
+      128,
+      128,
+      1
+    ],
+    "Y": [
+      256,
+      1,
+      128,
+      128,
+      1
+    ]
+  },
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "816974830f4f72d81771231f9adbd3e517c8e0a1a80126841633011d7cf2b8bc",
+    "Y_test": "917e7c40731356d00b3685a5dcd0be5b1a383e48f83d7084a6ae7aacdbbfb96e"
+  },
+  "sha256_basis": "hashlib.sha256 of np.ascontiguousarray(float32 array).tobytes(); numpy 2.5.5, scipy 1.18.1, python 3.14.6, arm64 macOS (SuperLU solves: expect last-bit differences on other platforms, so the hash is a same-machine check; compare arrays with allclose across machines)"
+}

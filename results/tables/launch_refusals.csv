@@ -1,0 +1,5 @@
+cause,n_refused_launches,n_bare,n_guided,n_planning,n_distinct_sessions,n_later_run_and_counted,wait_s_min,wait_s_max,first_refused_est,last_refused_est
+launch-lock timeout,71,22,24,25,71,71,603,611,2026-11-26 10:15:28,2026-11-27 00:05:13
+no cause text in the log,6,2,3,1,6,6,402,611,2026-11-26 12:00:47,2026-11-26 16:44:16
+"process started, then disk-full write error",1,1,0,0,1,1,401,401,2026-11-26 11:53:45,2026-11-26 11:53:45
+all,78,25,27,26,78,78,401,611,2026-11-26 10:15:28,2026-11-27 00:05:13

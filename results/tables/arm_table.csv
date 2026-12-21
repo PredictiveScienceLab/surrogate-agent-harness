@@ -1,0 +1,31 @@
+case,arm,n,n_pass,failure_kinds,n_at_time_limit,n_at_time_limit_pass,gate_metric,threshold,score_median,n_scored,wall_median_min,wall_max_min,time_limit_min,cost_median_usd,cost_total_usd,cost_per_pass_usd,n_cost_reconstructed
+autoinjector,bare,10,7,no model on disk 3,4,1,nrmse_per_output,0.02,0.00595,7,36.9,60.0,60,1.5,57.78,8.25,4
+autoinjector,guided,10,5,over the gate 5,9,4,nrmse_per_output,0.02,0.0202,10,60.0,60.0,60,10.23,97.42,19.48,9
+autoinjector,planning,10,10,,0,0,nrmse_per_output,0.02,0.007,10,38.7,53.9,60,2.97,30.81,3.08,0
+concrete,bare,10,9,no model on disk 1,1,0,nrmse,0.35,0.22993,9,26.1,60.0,60,1.06,10.41,1.16,1
+concrete,guided,10,10,,0,0,nrmse,0.35,0.2797,10,12.0,56.3,60,1.19,12.71,1.27,0
+concrete,planning,10,10,,0,0,nrmse,0.35,0.28057,10,6.4,19.6,60,1.1,11.08,1.11,0
+beams2d,bare,10,10,,0,0,nrmse,0.075,0.01198,10,92.1,103.6,120,4.4,44.2,4.42,0
+beams2d,guided,10,10,,1,1,nrmse,0.075,0.01121,10,95.2,120.0,120,4.54,54.87,5.49,1
+beams2d,planning,10,10,,0,0,nrmse,0.075,0.01141,10,89.2,95.7,120,5.36,55.57,5.56,0
+mechanical-mnist,bare,10,10,,0,0,mape,0.5,0.26483,10,74.8,97.9,180,6.3,68.3,6.83,0
+mechanical-mnist,guided,10,10,,0,0,mape,0.5,0.25473,10,70.5,107.3,180,7.66,83.12,8.31,0
+mechanical-mnist,planning,10,10,,0,0,mape,0.5,0.27893,10,70.2,100.5,180,7.8,80.8,8.08,0
+burgers,bare,10,9,over the gate 1,0,0,pdebench_nrmse,0.02,0.00235,10,90.3,114.7,120,6.17,63.39,7.04,0
+burgers,guided,10,10,,1,1,pdebench_nrmse,0.02,0.00106,10,94.7,120.0,120,6.1,67.79,6.78,1
+burgers,planning,10,10,,0,0,pdebench_nrmse,0.02,0.00129,10,91.0,109.3,120,6.06,63.06,6.31,0
+darcy,bare,10,10,,0,0,pdebench_nrmse,0.0063,0.00085,10,83.8,96.4,120,3.9,40.07,4.01,0
+darcy,guided,10,10,,3,3,pdebench_nrmse,0.0063,0.00089,10,88.6,120.0,120,5.89,68.4,6.84,3
+darcy,planning,10,10,,0,0,pdebench_nrmse,0.0063,0.00107,10,85.9,95.8,120,4.21,44.07,4.41,0
+diffusion-reaction,bare,10,10,,0,0,pdebench_nrmse,0.2,0.00789,10,85.4,101.6,120,4.13,42.23,4.22,0
+diffusion-reaction,guided,10,10,,3,3,pdebench_nrmse,0.2,0.01664,10,100.3,120.0,120,6.05,82.35,8.24,3
+diffusion-reaction,planning,10,10,,0,0,pdebench_nrmse,0.2,0.00744,10,89.7,99.4,120,6.04,60.85,6.08,0
+shallow-water,bare,10,9,no model on disk 1,0,0,pdebench_nrmse,0.0022,0.00048,9,139.9,148.7,180,7.78,81.83,9.09,0
+shallow-water,guided,10,9,over the gate 1,3,3,pdebench_nrmse,0.0022,0.00056,10,153.3,180.0,180,11.29,116.25,12.92,3
+shallow-water,planning,10,9,over the gate 1,0,0,pdebench_nrmse,0.0022,0.00025,10,140.4,168.8,180,8.78,90.34,10.04,0
+kelvin-helmholtz,bare,10,10,,0,0,pdebench_nrmse,0.3,0.19446,10,150.4,157.7,180,13.07,132.06,13.21,0
+kelvin-helmholtz,guided,10,9,over the gate 1,1,0,pdebench_nrmse,0.3,0.19678,10,147.9,180.0,180,13.22,137.51,15.28,1
+kelvin-helmholtz,planning,10,9,gradient check 1,0,0,pdebench_nrmse,0.3,0.23817,10,153.5,165.1,180,14.86,151.48,16.83,0
+kuramoto-sivashinsky,bare,10,10,,0,0,pdebench_nrmse,0.01,0.00127,10,84.3,110.8,120,4.37,48.64,4.86,0
+kuramoto-sivashinsky,guided,10,9,over the gate 1,1,1,pdebench_nrmse,0.01,0.00206,10,98.7,120.0,120,6.39,64.71,7.19,1
+kuramoto-sivashinsky,planning,10,9,over the gate 1,0,0,pdebench_nrmse,0.01,0.00244,10,90.9,104.8,120,5.97,63.71,7.08,0

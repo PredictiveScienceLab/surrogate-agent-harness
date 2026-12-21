@@ -1,0 +1,19 @@
+schema_version: 1
+id: mechanical-mnist
+category: surrogate-modeling
+domain: solid-mechanics
+status: phase 7 candidate; client, ledger, audit and golden set verified 2026-11-21; spot check 1 ran
+  it once per arm on 2026-11-21 (note 213); gate 0.5 % since 2026-11-22 (note 216)
+description: 'Mechanical MNIST uniaxial extension (Lejeune 2020): map a 28x28 MNIST bitmap, read as a
+  stiffness map of a neo-Hookean block, to the strain energy at the final load step. Two fidelities: fine
+  (P2, 60508-cell mshr mesh, about 67 s per solve) and coarse (P1, 1568-cell mesh, about 0.16 s per solve).
+  At most 150 fine solves per run, counted on the cluster by a ledger (host/mm_batch.py); coarse solves
+  uncapped; all solves logged.
+
+  '
+difficulty: hard
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+timeout_seconds: 10800

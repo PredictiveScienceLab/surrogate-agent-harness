@@ -1,0 +1,31 @@
+{
+  "comment": "The skills each arm installs in the agent's capsule.",
+  "arms": {
+    "bare": [
+      "cluster-slurm"
+    ],
+    "guided": [
+      "regression",
+      "dimensionality-reduction",
+      "neural-operator",
+      "multi-fidelity",
+      "jax-fast-code",
+      "cluster-parallel",
+      "surrogate-shared",
+      "cluster-slurm",
+      "surrogate-modeling-lite"
+    ],
+    "planning": [
+      "regression",
+      "dimensionality-reduction",
+      "neural-operator",
+      "multi-fidelity",
+      "jax-fast-code",
+      "cluster-parallel",
+      "surrogate-shared",
+      "cluster-slurm",
+      "surrogate-modeling",
+      "surrogate-dag"
+    ]
+  }
+}

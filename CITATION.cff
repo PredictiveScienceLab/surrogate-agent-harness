@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper."
+title: "surrogate-agent-harness"
+type: software
+authors:
+  - family-names: Bolt
+    given-names: Maxwell
+    affiliation: "School of Mechanical Engineering, Purdue University"
+  - family-names: Reimer
+    given-names: Maurice
+    affiliation: "School of Mechanical Engineering, Purdue University"
+  - family-names: Bilionis
+    given-names: Ilias
+    affiliation: "School of Mechanical Engineering, Purdue University"
+repository-code: "https://github.com/PredictiveScienceLab/surrogate-agent-harness"
+preferred-citation:
+  type: article
+  title: "A harness for evaluating coding agents that build surrogate models"   # check against the submitted title
+  authors:
+    - family-names: Bolt
+      given-names: Maxwell
+    - family-names: Reimer
+      given-names: Maurice
+    - family-names: Bilionis
+      given-names: Ilias
+  year: 2026
+  notes: "Preprint; arXiv identifier to be added."

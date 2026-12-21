@@ -1,0 +1,5 @@
+budget:
+  simulation:
+    cost_per_call_seconds: 0.033
+  session:
+    max_seconds: 7200

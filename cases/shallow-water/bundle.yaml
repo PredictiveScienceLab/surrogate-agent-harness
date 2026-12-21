@@ -1,0 +1,20 @@
+schema_version: 1
+id: shallow-water
+category: surrogate-modeling
+domain: pde-benchmark
+description: 'PDEBench 2D shallow-water (radial dam break) rollout task, extended so that the dam radius,
+  inner depth and dam centre vary: given the first 10 frames of the water depth h(x, y, t) on a 128x128
+  grid, predict the next 91 frames. Simulator is the PyClaw finite-volume solver PDEBench uses (Takamoto
+  et al., NeurIPS 2022).
+
+  '
+difficulty: hard
+prompt: PROMPT.md
+workspace: workspace/
+response_schema: response.schema.json
+expected: expected.yaml
+correctness:
+- field: pdebench_nrmse
+  type: numeric
+  op: <
+timeout_seconds: 10800

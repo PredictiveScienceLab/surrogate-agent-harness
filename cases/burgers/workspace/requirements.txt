@@ -1,0 +1,6 @@
+# The simulator was written against jax 0.4.18 and numpy 1.x; it runs unmodified on the study's pinned environment
+# (jax/jaxlib 0.12.1, numpy 2.5.5; tools/p7_env/burgers.txt), which is already installed. Checked
+# 2026-11-22: all 256 golden trajectories regenerate to within round-off (largest per-sample nRMSE 1.3e-6).
+jax
+jaxlib
+numpy

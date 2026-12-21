@@ -1,0 +1,22 @@
+gamma: 1.6666666666666667
+eta: 1.0e-08
+zeta: 1.0e-08
+M0: 0.1
+dkMx: 2.0
+CFL: 0.3
+initial_step: 10
+n_t: 21
+nx: 1024
+ny: 1024
+output_shape:
+- n_test
+- 11
+- 1024
+- 1024
+- 4
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: true
+  threshold: 0.3

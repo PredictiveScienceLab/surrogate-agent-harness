@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# capsules of sessions run from this checkout
+.iar/
+# golden test set arrays are generated locally and never committed
+cases/*/workspace/X_test.npy
+cases/*/workspace/Y_test.npy

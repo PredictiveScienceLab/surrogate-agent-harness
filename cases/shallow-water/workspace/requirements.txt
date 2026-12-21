@@ -1,0 +1,6 @@
+# Simulator: PyClaw (compiled Fortran). Validated here with clawpack 5.14.0, numpy 2.5.5, scipy 1.18.1 on
+# CPython 3.12 (arm64 macOS; built from the sdist with gfortran 15, about 30 s). Not tried on the cluster
+# or on CPython 3.14.
+numpy
+scipy
+clawpack>=5.14

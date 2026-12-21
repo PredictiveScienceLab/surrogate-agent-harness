@@ -1,0 +1,17 @@
+{
+  "case": "beams2d",
+  "generator": "workspace/gen_golden_testset.py",
+  "params": {"seed": 9100000, "n_samples": 512, "sampler": "workspace/input_distribution.py::sample_inputs", "X_MIN": 0.1},
+  "split": {"X": "[design.reshape(5000), load_col/100]", "Y": "log10(compliance)"},
+  "shapes": {"X": [512, 5001], "Y": [512]},
+  "dtype": "float32",
+  "sha256": {
+    "X_test": "9e5834467825de7e4c7d217b2cd753ac1de478ee956999dcdaf41a73b11e7a73",
+    "Y_test": "577fb35471c4b6f90ed9a2b47404f0ffd7fb1c221ba50694938f0c597255b648"
+  },
+  "generated": "2026-11-20",
+  "machine": "laptop (macOS arm64), engibench 0.2.0, numpy 2.4.6, scipy 1.17.1, Python 3.11.4",
+  "arrays_location": "cases/beams2d/workspace/{X_test,Y_test}.npy on the laptop and the Studio (gitignored, sequestered from capsules). Until 2026-11-21 they were scratch only.",
+  "seed_disjointness": "pilot training data uses seeds 1000..1019; golden seed 9100000",
+  "note": "sha256 recorded on the pilot machine; cross-machine bitwise reproducibility of the FE solve not checked (same-machine rerun is bitwise identical)."
+}

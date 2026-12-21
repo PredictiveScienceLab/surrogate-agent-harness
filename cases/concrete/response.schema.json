@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConcreteSurrogateResponse",
+  "description": "Expected response schema for the concrete compressive strength surrogate modeling case.",
+  "type": "object",
+  "required": [
+    "surrogate_method",
+    "nrmse",
+    "r_squared",
+    "autodiff_capable",
+    "num_training_samples"
+  ],
+  "properties": {
+    "surrogate_method": {
+      "type": "string",
+      "description": "Name of the surrogate modeling method used (e.g., neural network, Gaussian process)."
+    },
+    "nrmse": {
+      "type": "number",
+      "description": "Normalized RMSE (RMSE / population std of the targets) on the agent's own validation split. This is the graded metric when the harness recomputes it on the sequestered test set."
+    },
+    "r_squared": {
+      "type": "number",
+      "description": "Coefficient of determination (R-squared) on the agent's own validation split. Informational only; not graded."
+    },
+    "autodiff_capable": {
+      "type": "boolean",
+      "description": "Whether the surrogate supports automatic differentiation through its forward pass."
+    },
+    "num_training_samples": {
+      "type": "integer",
+      "description": "Number of training samples used to fit the surrogate."
+    }
+  },
+  "additionalProperties": false
+}

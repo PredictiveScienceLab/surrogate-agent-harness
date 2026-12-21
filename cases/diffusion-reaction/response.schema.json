@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "surrogate_method",
+    "nrmse",
+    "num_training_samples",
+    "num_test_samples"
+  ],
+  "properties": {
+    "surrogate_method": {
+      "type": "string",
+      "description": "Name of the surrogate model/architecture (e.g., 'FNO2D', 'U-Net', 'GP+POD')."
+    },
+    "nrmse": {
+      "type": "number",
+      "description": "Normalized RMSE on the held-out test set, evaluated over the prediction window t=10..100 across both (u, v) channels."
+    },
+    "num_training_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for training."
+    },
+    "num_test_samples": {
+      "type": "integer",
+      "description": "Number of trajectories used for testing."
+    }
+  },
+  "additionalProperties": true
+}

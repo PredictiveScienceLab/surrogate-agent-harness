@@ -1,0 +1,80 @@
+# Metric-doctor threshold table — the single source of truth.
+#
+# Edit numbers HERE; metric_doctor.py loads this file. The module also embeds an
+# identical copy as DEFAULT_THRESHOLDS so it still runs when vendored into a case
+# workspace whose venv lacks PyYAML; a unit test asserts the two never drift.
+#
+# Doctrine: advise-by-default. Every rule emits an advisory finding EXCEPT
+# `passthrough`, which is the one hard gate (nonzero exit) — per CLAUDE.md:
+# "If your nRMSE is suspiciously close to floating-point zero, you have probably
+#  built a passthrough, not a model. Stop and ask."
+
+schema_version: "1"
+
+passthrough:                 # HARD GATE
+  nrmse_eps: 1.0e-4          # test nRMSE below this ⇒ suspected simulator passthrough
+  # Active-probe knobs (passthrough_probe.py — the static scan needs no numbers).
+  latency_min_speedup: 10.0  # predict() < this × faster per-sample than the simulator ⇒ advisory
+                             # (predict() SLOWER than the simulator, speedup < 1 ⇒ hard gate)
+  latency_repeats: 3         # best-of-N timing runs after a warmup, to denoise the latency probe
+
+gradient:
+  min_norm: 1.0e-8           # ‖∇x predict‖ below this ⇒ predict() effectively non-differentiable
+
+overfit:
+  val_over_train_ratio: 3.0  # val_nrmse / train_nrmse above this ⇒ overfitting
+  min_val_nrmse: 1.0e-3      # ...but only flag once absolute val error clears this floor
+  interpolation_train_floor: 0.01  # train nRMSE below this ⇒ interpolating model (GP/1-NN): compare test-vs-val, not test-vs-train
+
+plateau:
+  rel_delta: 0.05            # max |Δnrmse|/nrmse across recent cycles below this ⇒ plateaued
+  min_points: 3              # need at least this many history points to judge a plateau
+
+precision:
+  max_rel_halfwidth: 0.25    # eval CI half-width / nrmse above this ⇒ test set too small to trust
+
+# --- richer statistics: each fingerprints a distinct failure mode -----------
+residual:
+  bias_norm: 0.10            # |mean residual| / std(y) above this ⇒ systematic offset
+  rmse_mae_ratio: 1.5        # RMSE / MAE above this ⇒ heavy-tailed errors (few big misses)
+  max_abs_err_norm: 4.0      # max|resid| / std(y) above this ⇒ catastrophic worst-case point
+  concentration_frac: 0.50   # share of total SSE from the worst 5% of points ⇒ localized failure
+  hetero_corr: 0.40          # |corr(|resid|, |y|)| above this ⇒ heteroscedastic (error scales with magnitude)
+
+underfit:
+  train_over_threshold: 0.70 # train nRMSE > this × case threshold (held-out also failing) ⇒ underfit
+  abs_train_floor: 0.15      # ...or, with no case threshold, train nRMSE above this absolute level
+
+extrapolation:
+  margin_frac: 0.05          # expand the train per-dim hull by this × range before testing membership
+  max_frac: 0.20             # fraction of test inputs outside the (expanded) hull above this ⇒ flag
+
+# --- dimensionality-reduction: diagnoses the BASIS, not an X→Y predictor ----
+# (different semantics: low reconstruction error is GOOD unless rank is large;
+#  there is no passthrough/hard-gate concept here.)
+dr:
+  recon_floor: 0.05          # val reconstruction nRMSE above this ⇒ basis too coarse (floor too high)
+  recon_gap_ratio: 3.0       # val/train reconstruction nRMSE above this ⇒ basis overfits (rank≫data / dist-shift)
+  recon_gap_floor: 1.0e-3    # ...only flag the gap once val reconstruction clears this
+  rank_frac_of_n: 0.50       # rank > this × n_train ⇒ rank inflated relative to data (inefficient/unstable)
+  per_field_imbalance: 3.0   # worst-field / median-field reconstruction nRMSE above this ⇒ one field dominates
+
+# --- neural-operator (FNO): diagnoses the OPERATOR / dynamics ----------------
+# (FNO also inherits the universal X→Y checks via the shared core.)
+# NOTE: the key is quoted — a bare `no:` is parsed as boolean False by YAML 1.1.
+"no":
+  first_epoch_loss_ratio: 1.0  # loss[end of epoch 1] / loss[start] above this ⇒ divergence (bad init/normalization)
+  rollout_ratio: 3.0           # rollout nRMSE / single-step nRMSE above this ⇒ autoregressive instability
+  high_freq_frac: 0.40         # fraction of spectral error in the top half of frequencies ⇒ smeared sharp features
+
+# --- multi-fidelity: diagnoses the FUSION (also inherits the universal X→Y checks) -
+# (the surrogate predicts the high-fidelity response, so passthrough/overfit/etc.
+#  apply; these add the failure modes unique to fusing two fidelity levels.)
+mf:
+  corr_min: 0.50               # cross-fidelity corr(LF@HF, HF) below this ⇒ fusion not warranted (use HF-only regression)
+  ratio_min: 3.0               # n_lf / n_hf below this ⇒ too little LF to help; fusion not warranted
+  rho_floor: 0.05              # |trained AR ρ| below this ⇒ LF contributes nothing (collapsed to HF-only GP)
+  negative_transfer_ratio: 1.0 # MF HF-test nRMSE > this × HF-only baseline nRMSE ⇒ LF is actively hurting
+  residual_autocorr: 0.50      # lag-1 autocorr of HF residuals (ordered by input) above this ⇒ nonlinear LF→HF (AR1 too weak)
+  hf_per_dim: 2.0              # n_hf < this × (d_in + 1) ⇒ discrepancy GP underdetermined (HF-starved)
+  hf_abs_floor: 5.0            # ...or n_hf below this absolute count

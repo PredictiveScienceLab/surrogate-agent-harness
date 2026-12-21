@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["surrogate_method", "nrmse", "num_training_samples", "num_test_samples"],
+  "properties": {
+    "surrogate_method": {"type": "string", "description": "Name of the surrogate model/architecture (e.g., 'FNO2D', 'U-Net', 'kernel ridge')."},
+    "nrmse": {"type": "number", "description": "PDEBench per-sample nRMSE on your own held-out validation set."},
+    "num_training_samples": {"type": "integer", "description": "Number of (a, u) pairs used for training."},
+    "num_test_samples": {"type": "integer", "description": "Number of pairs used for your own validation."}
+  },
+  "additionalProperties": true
+}

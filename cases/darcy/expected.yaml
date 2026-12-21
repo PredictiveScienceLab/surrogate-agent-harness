@@ -1,0 +1,13 @@
+beta: 1.0
+output_shape:
+- n_test
+- 1
+- 128
+- 128
+- 1
+metrics:
+- name: pdebench_nrmse
+  initial_step: 0
+  time_axis: 1
+  has_channel: true
+  threshold: 0.0063

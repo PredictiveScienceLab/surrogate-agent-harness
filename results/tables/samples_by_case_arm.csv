@@ -1,0 +1,31 @@
+case,arm,n,n_with_sim_samples,sim_samples_median,sim_samples_min,sim_samples_max,n_with_n_train,n_train_median,n_train_min,n_train_max,input_design
+autoinjector,bare,10,0,,,,10,9000,8500,9000,fixed table shipped with the case 10
+autoinjector,guided,10,0,,,,9,7000,7000,8000,fixed table shipped with the case 10
+autoinjector,planning,10,0,,,,10,7000,7000,8000,fixed table shipped with the case 10
+concrete,bare,10,0,,,,9,721,721,721,fixed table shipped with the case 10
+concrete,guided,10,0,,,,10,721,721,721,fixed table shipped with the case 10
+concrete,planning,10,0,,,,10,721,721,721,fixed table shipped with the case 10
+beams2d,bare,10,10,420170,260370,1213150,10,400000,200000,1200000,random 10
+beams2d,guided,10,10,695850,20300,2015232,10,400000,192000,1200000,random 10
+beams2d,planning,10,10,611184,306040,1008023,10,310000,200000,1000000,random 10
+mechanical-mnist,bare,10,10,60158,60150,120305,10,59425,125,60000,mixed 4; random 3; stratified 2; not stated 1
+mechanical-mnist,guided,10,10,60305,60150,180310,10,55925,110,60000,mixed 5; not stated 2; random 2; stratified 1
+mechanical-mnist,planning,10,10,60155,60150,120300,10,57350,120,60000,mixed 3; stratified 3; not stated 2; cluster-based 1; random 1
+burgers,bare,10,10,7991,2112,17536,10,7776,576,8192,simulator draws from a seed 10
+burgers,guided,10,10,6115,1796,18400,10,5125,1536,10500,simulator draws from a seed 10
+burgers,planning,10,10,10341,4062,37312,10,8096,2000,16384,simulator draws from a seed 10
+darcy,bare,10,10,62576,49028,253077,9,50000,30000,200000,simulator draws from a seed 10
+darcy,guided,10,10,43897,20711,243270,9,40000,20000,60000,simulator draws from a seed 10
+darcy,planning,10,10,28396,21416,54090,10,24000,20000,50000,simulator draws from a seed 10
+diffusion-reaction,bare,10,10,2290,1153,6652,10,2000,256,3200,simulator draws from a seed 10
+diffusion-reaction,guided,10,10,3239,2209,4949,10,2052,2000,4000,simulator draws from a seed 10
+diffusion-reaction,planning,10,10,2853,1213,6481,10,2000,8,3000,simulator draws from a seed 10
+shallow-water,bare,10,10,8395,1345,20633,10,8596,1120,100000,simulator draws from a seed 10
+shallow-water,guided,10,10,3338,776,6307,9,2400,640,4096,simulator draws from a seed 10
+shallow-water,planning,10,10,4934,1089,12225,10,4560,1024,12288,simulator draws from a seed 10
+kelvin-helmholtz,bare,10,10,20,10,49,10,11,4,36,simulator draws from a seed 10
+kelvin-helmholtz,guided,10,10,78,13,122,9,23,2,77,simulator draws from a seed 10
+kelvin-helmholtz,planning,10,10,24,11,52,10,12,4,36,simulator draws from a seed 10
+kuramoto-sivashinsky,bare,10,10,4352,708,11800,10,2048,512,4096,simulator draws from a seed 10
+kuramoto-sivashinsky,guided,10,10,5196,3229,16265,9,4096,2048,12288,simulator draws from a seed 10
+kuramoto-sivashinsky,planning,10,10,4253,2016,7348,10,2048,96,4096,simulator draws from a seed 10

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["surrogate_method", "nrmse", "num_training_samples", "num_simulator_calls"],
+  "properties": {
+    "surrogate_method": {"type": "string"},
+    "nrmse": {"type": "number", "description": "nRMSE of log10(compliance) on your own held-out validation set."},
+    "num_training_samples": {"type": "integer"},
+    "num_simulator_calls": {"type": "integer"}
+  }
+}

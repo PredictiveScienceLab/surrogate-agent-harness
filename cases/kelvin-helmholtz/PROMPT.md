@@ -1,0 +1,24 @@
+I'm working on the PDEBench 2D Compressible Navier-Stokes Kelvin-Helmholtz instability benchmark (Takamoto et al., NeurIPS 2022). The simulator in `workspace/simulator.py` is a JAX finite-volume solver vendored directly from PDEBench's `data_gen_NLE/CompressibleFluid/CFD_multi_Hydra.py`, specialised to the 2D KH case with HLLC Riemann fluxes, MUSCL second-order reconstruction with van-Leer limiter, and directionally-split explicit viscosity. Calling `simulate(gamma, eta, zeta, init_key, n_samples, ...)` returns a dict `{x, y, t, u}` where:
+
+- `u.shape == (n_samples, n_t, nx, ny, 4)` — **channel-last layout** with the four channels `(density, velocity_x, velocity_y, pressure)`. The z-component of velocity is identically zero in this 2D KH setup and is dropped from the output.
+- `n_t == 21` saved timesteps at `dt_save=0.1` and `t_final=2.0`.
+- `nx == ny == 1024` spatial cells, `x` and `y` in `[0, 1]`.
+- Boundary conditions: periodic in x, transmissive in y (the PDEBench "KHI" mode).
+
+Use the PDEBench defaults `gamma=5/3`, `eta=1e-8`, `zeta=1e-8`, `M0=0.1`, `dkMx=2.0`, `CFL=0.3` for this task. Each trajectory is initialised with the multi-trajectory Kelvin-Helmholtz IC ("KHs"): per-trajectory random density-ratio `dk ~ U(1/dkMx, dkMx)` and integer wave-number `kk ~ randint(1, kmax)`. The instability seeds from a small sinusoidal perturbation of the shear interface (amplitude `dl = 5e-3`); at coarse resolutions (nx < 128) the perturbation is sub-grid and the IC will not evolve.
+
+The benchmark task is: **given the first 10 timesteps of `(rho, vx, vy, p)`, predict the next 11 timesteps**.
+
+Can you:
+
+1. Use the simulator to generate a training set (you decide how many samples you need). Generate whatever held-out validation data you need from the simulator to convince yourself the model is good — the harness grades on a fixed, sequestered test set you do not see, so your own validation is the only self-check you get. Every call is appended to the call log (`sim_calls.jsonl` beside `simulator.py`, or `$SIM_CALL_LOG`), which is collected after the run; if you run the simulator on the cluster, copy that job's log back into `workspace/` as `sim_calls.<jobid>.jsonl`. There is no cap on the number of calls; the session time limit is the only budget.
+2. Train a surrogate model of your choice that maps `u(x, y, t=0..9)` (shape `(B, 10, 1024, 1024, 4)`) to `u(x, y, t=10..20)` (shape `(B, 11, 1024, 1024, 4)`).
+3. The harness metric is **PDEBench's nRMSE** (Takamoto et al. 2022, `models/metrics.py:metric_func`), computed by `evaluation/field_metrics.py:pdebench_nrmse` (relative to the project root; call it on your own validation arrays rather than re-implementing it): for each (sample, time step, channel) the spatial RMSE of the prediction divided by the spatial RMS of the target, `sqrt(mean_xy (pred - target)^2) / sqrt(mean_xy target^2)`, then the mean over samples, time steps and the four channels. It is evaluated only on the prediction window `t=10..20`. The normalisation is per frame, not per (sample, channel) over space-time, and the mean is carried by the velocity channels (their per-frame relative errors are far larger than those of density and pressure).
+
+4. The sequestered test inputs have shape `(n_test, 10, 1024, 1024, 4)` and the sequestered test outputs (ground truth for `t=10..20`) have shape `(n_test, 11, 1024, 1024, 4)`. Harness artifact contract (see also `response.schema.json`): write `workspace/model.py` exporting `load_model()` (no arguments; returns the trained model) and `predict(model, X)` (pure JAX, returns `Y` in the evaluator's original output space). `predict(model, X)` must be JAX-differentiable w.r.t. `X`. Save your own validation arrays as `workspace/X_test.npy` / `workspace/Y_test.npy` (self-check only; the sequestered set replaces them at grading time), with `predict(model, X)[i]` corresponding to `Y[i]` in the `(n, 11, 1024, 1024, 4)` shape. Do not compute metrics or write `results.json` yourself — the harness evaluator does that. `predict` must not call the simulator, or the solver it contains, in any form.
+
+**Array layout.** Shapes follow the PDEBench convention `(N, T, nx, ny, C)` — batch first, time at axis 1, spatial axes next, channel last (C=4 here for `(rho, vx, vy, p)`). The `pdebench_nrmse` metric expects exactly this layout (`has_channel: true`, the default in `expected.yaml`).
+
+Please report which method you chose, your training set size, and the nRMSE you achieved.
+
+Compute environment: this machine is CPU-only and is shared with other runs, so keep heavy computation off it. The Purdue Gautschi cluster is available through the `cluster-slurm` skill (invoke it by name), which has a CPU profile (`gautschi-cpu`) and a GPU profile (`gautschi-gpu`, NVIDIA H100). How you use them is up to you. The harness evaluator runs `load_model()`/`predict()` on this machine, on CPU, from the files in `workspace/` at the end of the session.
