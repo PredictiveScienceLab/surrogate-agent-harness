@@ -42,11 +42,16 @@ The original arrays are kept by the authors and can be deposited on request.
 
 ## Third-party material
 
+The license texts for the MIT- and BSD-licensed material are in `THIRD_PARTY_NOTICES.md` at the top of the
+repository, which also covers the Clawpack wheel in `harness/p7_env/wheels/`.
+
 - `burgers/workspace/simulator.py`, `kelvin-helmholtz/workspace/simulator.py` and
   `kelvin-helmholtz/workspace/gen_testdata_chunked.py` are adapted from PDEBench (Takamoto et al., NeurIPS 2022) and
   carry its license header, which limits redistribution to non-commercial research. **Unresolved before release.**
-- `mechanical-mnist/host/mm_solver.py` is adapted from the Mechanical MNIST authors' code (Lejeune, 2020).
-  **License to be confirmed before release.**
+- `mechanical-mnist/host/mm_solver.py` is adapted from the Mechanical MNIST authors' code (Lejeune, 2020), which is
+  under the MIT license.
+- `diffusion-reaction/workspace/simulator.py` and `shallow-water/workspace/simulator.py` are adapted from the
+  MIT-licensed part of PDEBench.
 - `concrete/` uses the UCI Concrete Compressive Strength dataset (Yeh, 1998).
 - `autoinjector/workspace/data/` (`training_data.xlsx`, `test_data.xlsx`) is simulation data from the spring-driven
   autoinjector model of Zhong, Bilionis and Ardekani (Int. J. Pharm. 617, 2022).

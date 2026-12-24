@@ -220,7 +220,7 @@ account-b     |       448         0        66       382 |         0         0
                 SimpleNamespace(returncode=0, stdout="", stderr=""),
                 SimpleNamespace(returncode=0, stdout="", stderr=""),
                 SimpleNamespace(returncode=0, stdout=slist_stdout, stderr=""),
-                SimpleNamespace(returncode=0, stdout="account-e\nlilly-comp\n", stderr=""),
+                SimpleNamespace(returncode=0, stdout="account-e\naccount-b\n", stderr=""),
                 SimpleNamespace(returncode=0, stdout="account-e\n", stderr=""),
             ],
         ):
@@ -245,7 +245,7 @@ account-b     |       448         0        66       382 |         0         0
             MODULE,
             "ssh_exec",
             side_effect=[
-                SimpleNamespace(returncode=0, stdout="account-cpu|\nlilly-account-f|\n", stderr=""),
+                SimpleNamespace(returncode=0, stdout="account-cpu|\naccount-c|\n", stderr=""),
                 SimpleNamespace(returncode=0, stdout="", stderr=""),
                 SimpleNamespace(returncode=0, stdout="", stderr=""),
                 SimpleNamespace(returncode=0, stdout="", stderr=""),

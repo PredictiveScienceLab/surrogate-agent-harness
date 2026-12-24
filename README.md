@@ -16,7 +16,7 @@ the agent:
 
 Each arm ran 10 sessions on each case. This repository holds 300 sessions on 10 cases.
 
-> **Status: pre-release.** The code is under the MIT license (see `LICENSE`). Third-party material keeps its own terms (see `cases/README.md`).
+The code is under the MIT license (see `LICENSE`). Third-party material keeps its own terms (see `cases/README.md` and `THIRD_PARTY_NOTICES.md`).
 
 ## Layout
 
