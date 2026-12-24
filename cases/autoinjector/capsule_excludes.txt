@@ -1,0 +1,7 @@
+# Per-case capsule excludes (tools/study_run.py::phase7_case_excludes); paths relative to this case dir.
+# test_data.xlsx is the sequestered 500-row test set; the generator rebuilds X_test/Y_test from it.
+workspace/data/test_data.xlsx
+workspace/gen_golden_testset.py
+workspace/golden_manifest.json
+workspace/X_test.npy
+workspace/Y_test.npy

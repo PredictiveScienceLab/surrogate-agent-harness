@@ -1,7 +1,7 @@
 # cases/
 
 One folder per case, with the same file names in each.
-The Autoinjector case has no folder here yet: it is withheld until its release is cleared.
+All ten cases of the study have a folder.
 
 | file | what it is |
 |---|---|
@@ -14,8 +14,8 @@ The Autoinjector case has no folder here yet: it is withheld until its release i
 | `workspace/gen_golden_testset.py` | regenerates the golden test set (kept out of the agent's capsule, like the manifest) |
 
 `expected.yaml`, `budget.yaml` and `bundle.yaml` are stored without comments, which is how each capsule held them.
-A few cases carry more: `concrete/source/` (the original table), `concrete/capsule_excludes.txt` (files kept out of
-the capsule), `mechanical-mnist/host/` (the solver, which runs on the cluster, and its golden test set generator),
+A few cases carry more: `concrete/source/` (the original table), `concrete/capsule_excludes.txt` and
+`autoinjector/capsule_excludes.txt` (files kept out of the capsule), `mechanical-mnist/host/` (the solver, which runs on the cluster, and its golden test set generator),
 `kelvin-helmholtz/workspace/gen_testdata_chunked.py`.
 
 ## Golden test sets
@@ -33,6 +33,9 @@ and check it against the manifest (`harness/grade_model.py` does this before gra
 - **Kuramoto-Sivashinsky is chaotic.** A set regenerated on another device can differ at order one at late times.
   Its numbers in `results/` are comparable only with a model graded on the original arrays.
 - Kelvin-Helmholtz (about 17 GB) and Mechanical MNIST are generated on a cluster.
+- **Autoinjector is not generated from a seed.** Its golden test set is a held-out file of 500 runs,
+  `workspace/data/test_data.xlsx`, which is not in the repository; `gen_golden_testset.py` reads that file. The
+  agent's table, `workspace/data/training_data.xlsx` (10,000 runs), is here.
 
 The original arrays are kept by the authors and can be deposited on request.
 
@@ -44,4 +47,7 @@ The original arrays are kept by the authors and can be deposited on request.
 - `mechanical-mnist/host/mm_solver.py` is adapted from the Mechanical MNIST authors' code (Lejeune, 2020).
   **License to be confirmed before release.**
 - `concrete/` uses the UCI Concrete Compressive Strength dataset (Yeh, 1998).
+- `autoinjector/workspace/data/training_data.xlsx` is simulation data from the spring-driven autoinjector model of
+  Zhong, Bilionis and Ardekani (Int. J. Pharm. 617, 2022). **Release to be confirmed before the repository is made
+  public.**
 - `beams2d` imports EngiBench at run time; none of its source is in this repository.

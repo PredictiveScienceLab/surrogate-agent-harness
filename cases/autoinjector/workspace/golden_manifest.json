@@ -1,0 +1,41 @@
+{
+  "case": "autoinjector",
+  "generator": "workspace/gen_golden_testset.py",
+  "source": "workspace/data/test_data.xlsx (500 held-out runs, same source table as training_data.xlsx)",
+  "columns": {
+    "X": [
+      "mu",
+      "fill_volume",
+      "hGap0",
+      "lNeedle",
+      "dNeedle",
+      "FSpring0",
+      "kSpring",
+      "kappa5",
+      "kappa6",
+      "kappa7"
+    ],
+    "Y": [
+      "Needle displacement (m)",
+      "Injection time (s)",
+      "max. acceleration (m/s^2)",
+      "max. deceleration (m/s^2)"
+    ]
+  },
+  "shapes": {
+    "X": [
+      500,
+      10
+    ],
+    "Y": [
+      500,
+      4
+    ]
+  },
+  "dtype": "float64",
+  "sha256": {
+    "X_test": "9529f62d90f53c5a5bf460c766052c0d1fa09199a9ea0f116cf1a10e889cbcd3",
+    "Y_test": "ad631b90ac3f2519d43daf90d87288a35449fefba81a6aea3cc57ca129d5872d"
+  },
+  "sha256_basis": "hashlib.sha256 of np.ascontiguousarray(float64 array).tobytes()"
+}

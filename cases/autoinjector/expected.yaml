@@ -1,0 +1,3 @@
+metrics:
+- name: nrmse_per_output
+  threshold: 0.02

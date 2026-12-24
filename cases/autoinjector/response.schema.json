@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoinjectorSurrogateResponse",
+  "description": "Expected response schema for the autoinjector multi-output surrogate modeling case.",
+  "type": "object",
+  "required": [
+    "surrogate_method",
+    "num_training_samples",
+    "nrmse",
+    "nrmse_per_output",
+    "autodiff_capable"
+  ],
+  "properties": {
+    "surrogate_method": {
+      "type": "string",
+      "description": "Name of the surrogate modeling method used (e.g., neural network, Gaussian process, gradient-boosted tree)."
+    },
+    "num_training_samples": {
+      "type": "integer",
+      "description": "Number of training samples used to fit the surrogate."
+    },
+    "nrmse": {
+      "type": "number",
+      "description": "Mean of per-output normalized RMSE on the held-out test set."
+    },
+    "nrmse_per_output": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Per-output normalized RMSE on the test set, in column order: [needle displacement, injection time, max acceleration, max deceleration]."
+    },
+    "autodiff_capable": {
+      "type": "boolean",
+      "description": "Whether the surrogate supports automatic differentiation through its forward pass."
+    }
+  },
+  "additionalProperties": false
+}
