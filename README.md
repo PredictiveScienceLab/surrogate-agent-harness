@@ -16,7 +16,7 @@ the agent:
 
 Each arm ran 10 sessions on each case. This repository holds 300 sessions on 10 cases.
 
-> **Status: pre-release.** The license is a placeholder (see `LICENSE`): nothing here may be redistributed yet.
+> **Status: pre-release.** The code is under the MIT license (see `LICENSE`). Third-party material keeps its own terms (see `cases/README.md`).
 > The case folder of one case, Autoinjector (brief, data, simulator, golden test set manifest), is withheld until its release is cleared. Its 30 sessions are in `results/` like every other case's.
 
 ## Layout
