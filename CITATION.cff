@@ -15,7 +15,7 @@ authors:
 repository-code: "https://github.com/PredictiveScienceLab/surrogate-agent-harness"
 preferred-citation:
   type: article
-  title: "A harness for evaluating coding agents that build surrogate models"   # check against the submitted title
+  title: "A harness for evaluating coding agents that build surrogate models"
   authors:
     - family-names: Bolt
       given-names: Maxwell
@@ -24,4 +24,5 @@ preferred-citation:
     - family-names: Bilionis
       given-names: Ilias
   year: 2026
-  notes: "Preprint; arXiv identifier to be added."
+  doi: "10.48550/arXiv.2612.39727"
+  notes: "Preprint, arXiv:2612.39727"
