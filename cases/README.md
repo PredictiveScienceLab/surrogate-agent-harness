@@ -34,8 +34,9 @@ and check it against the manifest (`harness/grade_model.py` does this before gra
   Its numbers in `results/` are comparable only with a model graded on the original arrays.
 - Kelvin-Helmholtz (about 17 GB) and Mechanical MNIST are generated on a cluster.
 - **Autoinjector is not generated from a seed.** Its golden test set is a held-out file of 500 runs,
-  `workspace/data/test_data.xlsx`, which is not in the repository; `gen_golden_testset.py` reads that file. The
-  agent's table, `workspace/data/training_data.xlsx` (10,000 runs), is here.
+  `workspace/data/test_data.xlsx`, which is in the repository; `gen_golden_testset.py` reads it and reproduces the
+  manifest's SHA-256. `capsule_excludes.txt` keeps the file out of the agent's capsule. The agent's table is
+  `workspace/data/training_data.xlsx` (10,000 runs).
 
 The original arrays are kept by the authors and can be deposited on request.
 
@@ -47,7 +48,6 @@ The original arrays are kept by the authors and can be deposited on request.
 - `mechanical-mnist/host/mm_solver.py` is adapted from the Mechanical MNIST authors' code (Lejeune, 2020).
   **License to be confirmed before release.**
 - `concrete/` uses the UCI Concrete Compressive Strength dataset (Yeh, 1998).
-- `autoinjector/workspace/data/training_data.xlsx` is simulation data from the spring-driven autoinjector model of
-  Zhong, Bilionis and Ardekani (Int. J. Pharm. 617, 2022). **Release to be confirmed before the repository is made
-  public.**
+- `autoinjector/workspace/data/` (`training_data.xlsx`, `test_data.xlsx`) is simulation data from the spring-driven
+  autoinjector model of Zhong, Bilionis and Ardekani (Int. J. Pharm. 617, 2022).
 - `beams2d` imports EngiBench at run time; none of its source is in this repository.

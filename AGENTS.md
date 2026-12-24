@@ -11,7 +11,8 @@ A finished study: 300 agent sessions on 10 surrogate-modeling cases, three arms 
 
 - **Golden test sets.** `cases/<case>/workspace/golden_manifest.json` and the arrays it describes (`X_test.npy`,
   `Y_test.npy`, generated locally, never committed). Never edit a manifest, never regenerate arrays over existing
-  ones, never copy the arrays anywhere an agent session can read. A session that has seen them is void.
+  ones, never copy the arrays anywhere an agent session can read. A session that has seen them is void. The same
+  holds for `cases/autoinjector/workspace/data/test_data.xlsx`, the committed file those arrays are built from.
 - **`results/`.** `runs.csv` and `results/sessions/*.csv` are the record of the study. Do not edit, re-sort or
   re-derive them. `results/paper/` is generated: change the script, not the output.
 - **`cases/<case>/PROMPT.md`, `expected.yaml`, `budget.yaml`.** The brief, the gate and the time limit the
